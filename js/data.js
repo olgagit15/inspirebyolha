@@ -36,8 +36,8 @@
     },
     workTogetherCta: { en: "Get in touch", uk: "Написати мені" },
     git: {
-      en: "Let's create something extraordinary",
-      uk: "Створімо щось надзвичайне",
+      en: "Let's work together",
+      uk: "Давайте працювати разом",
     },
     gitLead: {
       en: "Open to Product Manager and Business Analyst roles",
@@ -95,6 +95,29 @@
     format: { en: "Format", uk: "Формат" },
     teamProject: { en: "Team project", uk: "Командний проєкт" },
     teamWork: { en: "Team work", uk: "Командна робота" },
+    pawCount: {
+      en: "Paws collected: {n} of {t}",
+      uk: "Зібрано лапок: {n} з {t}",
+    },
+    pawIntro: {
+      en: "<strong>Welcome to my space!</strong><br>The cat worked hard. Read my {t} cases to collect {t} paws and make him happy.",
+      uk: "<strong>Вітаю у моєму просторі!</strong><br>Котик старався. Прочитай {t} кейси, збери {t} лапки й зроби його щасливим.",
+    },
+    pawStart: { en: "Start", uk: "Почати" },
+    pawClose: { en: "Close", uk: "Закрити" },
+    pawGot: { en: "Paw collected: {n}/{t}", uk: "Лапку зібрано: {n}/{t}" },
+    pawDoneTitle: {
+      en: "{t}/{t} paws! The cat is happy!",
+      uk: "{t}/{t} лапки! Кіт задоволений!",
+    },
+    pawDoneText: {
+      en: "Thanks for reading to the end. Interested in working together?",
+      uk: "Дякую, що дочитали до кінця. Зацікавила співпраця?",
+    },
+    pawCatAlt: {
+      en: "A happy cat at a laptop",
+      uk: "Щасливий кіт за ноутбуком",
+    },
     story: { en: "Story", uk: "Зміст" },
     skillsLbl: { en: "Skills", uk: "Навички" },
     toolsLbl: { en: "Tools", uk: "Інструменти" },
@@ -131,35 +154,24 @@
           id: "challenge",
           h: { en: "The challenge", uk: "Задача" },
           body: {
-            en: '<div class="prose"><p>A company was considering entering the Period Tracker app market and needed a document for its management board that answers one question: <em>should we launch now, and why?</em></p><p>The board set two criteria:</p><ol><li>Can a large company ($100M revenue or $1B valuation) be built in this market?</li><li>How hard is it to beat the #1 player, and what would it take?</li></ol></div>',
-            uk: '<div class="prose"><p>Компанія розглядала вихід на ринок застосунків Period Tracker, і їй був потрібен документ для правління, що відповідає на одне питання: <em>чи запускатися зараз і чому?</em></p><p>Правління поставило два критерії:</p><ol><li>Чи можна побудувати на цьому ринку велику компанію ($100M виручки або $1B оцінки)?</li><li>Наскільки складно обійти гравця №1 і що для цього потрібно?</li></ol></div>',
+            en: '<div class="prose"><p>A company was considering entering the Period Tracker app market. The team prepared a report for its management board answering one question: <strong>should we launch now, and why?</strong> The criteria: can the market support a $100M-revenue company, and what would it take to beat the #1 player.</p></div>',
+            uk: '<div class="prose"><p>Компанія розглядала вихід на ринок застосунків Period Tracker. Команда готувала звіт для правління з відповіддю на одне питання: <strong>чи запускатися зараз і чому?</strong> Критерії: чи може ринок дати компанію з виручкою $100M і що потрібно, щоб обійти гравця №1.</p></div>',
           },
         },
         {
-          id: "market",
-          h: { en: "Market size", uk: "Розмір ринку" },
+          id: "verdict",
+          h: { en: "The verdict", uk: "Висновок" },
           body: {
-            en: '<div class="stats"><div class="stat"><b>$500M–$1B</b><span>TAM · Global FemTech mobile apps (McKinsey)</span></div><div class="stat"><b>~$165M</b><span>SAM · Period Tracker, Tier-1 West (AppMagic, 2025)</span></div><div class="stat"><b>$5–25M</b><span>SOM · in 3–5 years, 3–15% of SAM</span></div></div>',
-            uk: '<div class="stats"><div class="stat"><b>$500M–$1B</b><span>TAM · глобальні FemTech мобільні застосунки (McKinsey)</span></div><div class="stat"><b>~$165M</b><span>SAM · Period Tracker, Tier-1 Захід (AppMagic, 2025)</span></div><div class="stat"><b>$5–25M</b><span>SOM · за 3–5 років, 3–15% SAM</span></div></div>',
+            en: '<div class="prose"><p><strong>Not recommended.</strong> The market can’t reach $100M ARR within 3–5 years. Built on three points:</p></div><div class="points points-spaced"><div class="point"><h3>A small realistic share</h3><p>TAM is $500M–$1B and SAM ~$165M, but a new player’s realistic SOM in 3–5 years is only $5–25M.</p><p>The best new player so far, Natural Cycles, reached $13M in 3 years. The path to $100M takes at least 7–10 years.</p></div><div class="point"><h3>Flo is hard to catch</h3><p>Flo holds 73% of the revenue. Its lead rests on:</p><ul class="point-list"><li><strong>Data moat:</strong> 380M+ users whose data powers personalization.</li><li><strong>Brand authority:</strong> “#1 App” positioning and $30–50M a year on acquisition.</li><li><strong>Lifecycle lock-in:</strong> from first period to menopause.</li><li><strong>Top retention:</strong> D180 of 6.4%, the highest on the market.</li></ul></div><div class="point"><h3>Wearables take over tracking</h3><p>Oura Ring and WHOOP already track the cycle without a separate app, and basic tracking is free in Apple Health.</p></div></div>',
+            uk: '<div class="prose"><p><strong>Не рекомендовано.</strong> Ринок не дає $100M ARR на горизонті 3–5 років. Висновок спирається на три тези:</p></div><div class="points points-spaced"><div class="point"><h3>Мала реалістична частка</h3><p>TAM — $500M–$1B, SAM — ~$165M, але реалістичний SOM нового гравця за 3–5 років лише $5–25M.</p><p>Найкращий результат нового гравця — Natural Cycles, $13M за 3 роки. Шлях до $100M — мінімум 7–10 років.</p></div><div class="point"><h3>Flo важко наздогнати</h3><p>Flo має 73% виручки. Її перевага тримається на:</p><ul class="point-list"><li><strong>Data moat:</strong> 380M+ користувачів, дані яких живлять персоналізацію.</li><li><strong>Авторитет бренду:</strong> позиціювання «#1 App» і $30–50M на рік на залучення.</li><li><strong>Lifecycle lock-in:</strong> від першого циклу до менопаузи.</li><li><strong>Найвищий retention:</strong> D180 — 6.4%, найкращий на ринку.</li></ul></div><div class="point"><h3>Носимі пристрої забирають трекінг</h3><p>Oura Ring і WHOOP уже відстежують цикл без окремого застосунку, а базовий трекінг безкоштовний в Apple Health.</p></div></div>',
           },
         },
         {
-          id: "recommendation",
-          h: { en: "Recommendation", uk: "Рекомендація" },
+          id: "my-part",
+          h: { en: "What I did", uk: "Моя частина" },
           body: {
-            en: '<div class="verdict"><b>Not recommended</b><p>The Period Tracker market does not meet the $100M ARR criterion within a 3–5-year horizon.</p></div><div class="prose prose-spaced"><p>Flo took 7–8 years to reach $100M in an empty market. Today 73% of revenue is already captured, downloads are flat, and the realistic SOM is $5–25M.</p><p>The maternity niche is also a no-go: ARR is only $5.3M — viable only as an upsell module.</p></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://drive.google.com/file/d/19CQR4bNyDdbLZAkdAFRtgYK3TUCuVk3u/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Part 1 report <span class="arr">↗</span></a></div>',
-            uk: '<div class="verdict"><b>Не рекомендовано</b><p>Ринок Period Tracker не відповідає критерію $100M ARR на горизонті 3–5 років.</p></div><div class="prose prose-spaced"><p>Flo знадобилося 7–8 років, щоб вийти на $100M на порожньому ринку. Сьогодні 73% виручки вже зайнято, завантаження не ростуть, а реалістичний SOM — $5–25M.</p><p>Ніша вагітності теж не підходить: ARR лише $5.3M — це життєздатно тільки як додатковий модуль (upsell).</p></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://drive.google.com/file/d/1kDzZfH2ivztcTZMSPjcuDMqAHrQb0RFe/view?usp=sharing" target="_blank" rel="noopener noreferrer">Відкрити дослідження ринку <span class="arr">↗</span></a></div>',
-          },
-        },
-        {
-          id: "acquisition",
-          h: {
-            en: "Part 2 — How would a new player acquire users?",
-            uk: "Частина 2 — Як новому гравцю залучати користувачів?",
-          },
-          body: {
-            en: '<div class="prose"><p>The research continued with a practical question: how would a new player actually acquire users in this market?</p><ol><li><strong>Competitor strategy analysis</strong> — do competitors build their business on paid traffic?</li><li><strong>Acquisition cost estimate</strong> — user acquisition cost (CAC) in the niche.</li><li><strong>Budget analysis</strong> — estimate the marketing spend of the main competitors.</li><li><strong>Marketing plan</strong> — a 12-month plan after launch: main traffic sources, forecast spend, target CAC and its dynamics over the year.</li><li><strong>Ad creatives</strong> — 4–6 creatives to start paid traffic with, each with a rationale.</li></ol></div>__LUNA__<div class="cta-row"><a class="btn btn-primary" href="https://docs.google.com/document/d/14xGDuDGw0pOteNnB7RMZbUfbNuT8CC7Y/edit" target="_blank" rel="noopener noreferrer">Open Part 2 report <span class="arr">↗</span></a><a class="btn btn-primary" href="https://opal-rival-83299506.figma.site/" target="_blank" rel="noopener noreferrer">Try the web quiz funnel prototype <span class="arr">→</span></a></div>',
-            uk: '<div class="prose"><p>Дослідження продовжилося практичним питанням: як новому гравцю реально залучати користувачів на цьому ринку?</p><ol><li><strong>Аналіз стратегій конкурентів</strong> — чи будують конкуренти бізнес на платному трафіку?</li><li><strong>Оцінка вартості залучення</strong> — вартість залучення користувача (CAC) у ніші.</li><li><strong>Аналіз бюджетів</strong> — оцінка маркетингових витрат основних конкурентів.</li><li><strong>Маркетинговий план</strong> — план на 12 місяців після запуску: основні джерела трафіку, прогноз витрат, цільовий CAC і його динаміка протягом року.</li><li><strong>Рекламні креативи</strong> — 4–6 креативів для старту платного трафіку, кожен з обґрунтуванням.</li></ol></div>__LUNA__<div class="cta-row"><a class="btn btn-primary" href="https://docs.google.com/document/d/19i2MqLYSBgEWcUQJZk42nO2ZgN-SPBCJ/edit" target="_blank" rel="noopener noreferrer">Відкрити звіт Частини 2 <span class="arr">↗</span></a><a class="btn btn-primary" href="https://opal-rival-83299506.figma.site/" target="_blank" rel="noopener noreferrer">Спробувати прототип веб-квізу <span class="arr">→</span></a></div>',
+            en: '<div class="prose"><ul><li><strong>Monetization models:</strong> compared the business models of the top apps. Freemium → Premium subscription is the only model on the market: $40–80 per year, 5–8% conversion.</li><li><strong>Competitive advantages:</strong> since all players use the same model, I researched what makes each leader hard to copy — data flywheel (Flo), FDA clearance (Natural Cycles), science and privacy (Clue), web-to-app quiz (Lively).</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://drive.google.com/file/d/19CQR4bNyDdbLZAkdAFRtgYK3TUCuVk3u/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open the research report <span class="arr">↗</span></a><a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1cekfx5xEuzKEgs-oYFKbTU3L91_NgFV7/edit?gid=1707708720#gid=1707708720" target="_blank" rel="noopener noreferrer">Competitor list <span class="arr">↗</span></a></div>',
+            uk: '<div class="prose"><ul><li><strong>Моделі монетизації:</strong> порівняла бізнес-моделі топ-застосунків. Freemium → Premium-підписка — єдина модель на ринку: $40–80 на рік, конверсія 5–8%.</li><li><strong>Конкурентні переваги:</strong> модель у всіх гравців однакова, тож я дослідила, що захищає кожного лідера від копіювання — data flywheel (Flo), FDA Clearance (Natural Cycles), наука і privacy (Clue), web-to-app квіз (Lively).</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://drive.google.com/file/d/1kDzZfH2ivztcTZMSPjcuDMqAHrQb0RFe/view?usp=sharing" target="_blank" rel="noopener noreferrer">Відкрити дослідження <span class="arr">↗</span></a><a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1cekfx5xEuzKEgs-oYFKbTU3L91_NgFV7/edit?gid=1707708720#gid=1707708720" target="_blank" rel="noopener noreferrer">Список конкурентів <span class="arr">↗</span></a></div>',
           },
         },
       ],
@@ -169,9 +181,6 @@
           "Market sizing (TAM / SAM / SOM)",
           "Competitive analysis",
           "Business model analysis",
-          "Acquisition channel analysis",
-          "CAC / CPI / LTV estimation",
-          "Marketing budget modeling",
           "Go-to-market planning",
           "Funnel design",
           "Creative strategy",
@@ -263,14 +272,14 @@
     {
       id: "email-subscription",
       seg: SEG.genesis,
-      cover: "type",
+      cover: "dropoff",
       title: {
-        en: "Email campaign and subscription funnel optimization: key gaps and growth levers",
-        uk: "Оптимізація email-кампанії та воронки підписки: ключові проблеми й точки зростання",
+        en: "Where does the subscription funnel leak?",
+        uk: "Де втрачаються користувачі у воронці підписки?",
       },
       short: {
-        en: "Email campaign & subscription funnel optimization",
-        uk: "Оптимізація email-кампанії та воронки підписки",
+        en: "Subscription funnel analysis",
+        uk: "Аналіз воронки підписки",
       },
       line: { en: "", uk: "" },
       sections: [
@@ -278,41 +287,96 @@
           id: "challenge",
           h: { en: "The challenge", uk: "Задача" },
           body: {
-            en: '<div class="prose"><p>An analyst at a product company supports retention work in two areas; results were presented in a final presentation.</p></div><div class="points subscription-points"><div class="point"><h3>Part 1 — Which email provider is worth continuing with?</h3><p>The team tested three B2B email service providers (EveryMail, QuickMail, JustSends) on a small user sample: calculate all missing metrics (deliverability, open rate, CTR, CTOR, unsubscribe rate, cost per email and per click, retention, revenue, ROI); decide which provider is best and why; assess how the design of confirmation emails affected performance.</p><img class="part-image" src="assets/images/cases/email-subscription/email-campaign-hero.webp" alt="EveryMail leads with the strongest ROI and high revenue" width="1054" height="576" loading="lazy"></div><div class="point"><h3>Part 2 — How much is a user worth, and where is the retention leak?</h3><p>Weekly subscription ($4.99) after a 7-day trial: funnel, net LTV and product hypotheses.</p><img class="part-image" src="assets/images/cases/email-subscription/email-subscription-funnel.webp" alt="Subscription funnel retention and trial-to-payment results" width="1054" height="560" loading="lazy"></div></div>',
-            uk: '<div class="prose"><p>Аналітик продуктової компанії підтримує роботу з утриманням у двох напрямах; результати представлено у фінальній презентації.</p></div><div class="points subscription-points"><div class="point"><h3>Частина 1 — З яким email-провайдером варто працювати далі?</h3><p>Команда протестувала трьох B2B email-провайдерів (EveryMail, QuickMail, JustSends) на невеликій вибірці користувачів: розрахувати всі відсутні метрики (deliverability, open rate, CTR, CTOR, unsubscribe rate, вартість листа й кліку, retention, виручка, ROI); визначити найкращого провайдера й пояснити чому; оцінити, як дизайн листів-підтверджень вплинув на результати.</p><img class="part-image" src="assets/images/cases/email-subscription/email-campaign-hero.webp" alt="EveryMail leads with the strongest ROI and high revenue" width="1054" height="576" loading="lazy"></div><div class="point"><h3>Частина 2 — Скільки коштує користувач і де найбільше користувачів відпадає?</h3><p>Тижнева підписка ($4.99) після 7-денного тріалу: воронка, net LTV і продуктові гіпотези.</p><img class="part-image" src="assets/images/cases/email-subscription/email-subscription-funnel.webp" alt="Результати воронки підписки та утримання користувачів" width="1054" height="560" loading="lazy"></div></div>',
+            en: '<div class="prose"><p>A subscription app offers a 7-day free trial, then a weekly plan at $4.99 (Apple takes 30%). Using event data for 3,341 trial users, build the trial-to-payment funnel, calculate LTV, compare conversion and retention across regions and user groups, and propose product hypotheses.</p></div>',
+            uk: '<div class="prose"><p>Застосунок пропонує 7-денний безкоштовний пробний період, після якого доступна тижнева підписка за $4.99 (комісія Apple — 30%). На основі подій 3 341 користувача пробного періоду потрібно побудувати воронку від тріалу до оплати, розрахувати LTV, порівняти конверсію й утримання в різних регіонах і групах користувачів та запропонувати продуктові гіпотези.</p></div>',
+          },
+        },
+        {
+          id: "what-i-did",
+          h: { en: "What I did", uk: "Що я зробила" },
+          body: {
+            en: '<div class="prose"><h3>1. Funnel and unit economics</h3><p>From user-level events (the number of payment records per user ID), I built the funnel from trial to the 5th payment:</p><p><strong>3,341 trials → 1,169 first payments (35.0%) → 870 → 724 → 620 → 551</strong></p><p>Step retention: 74.4% → 83.2% → 85.6% → 88.9%.</p><p>Six-week LTV (trial + 5 payments): <strong>$4.11 per trial user</strong>.</p><div class="points subscription-points"><div class="point"><img class="part-image" src="assets/images/cases/email-subscription/subscription-presentation-slide-08.png" alt="Original presentation slide: subscription funnel and LTV" width="1440" height="810" loading="lazy"></div></div></div>',
+            uk: '<div class="prose"><h3>Воронка та юніт-економіка</h3><p>За подіями на рівні користувачів (кількістю записів про оплату для кожного user ID) я побудувала воронку від тріалу до п’ятої оплати:</p><p><strong>3 341 тріал → 1 169 перших оплат (35,0%) → 870 → 724 → 620 → 551</strong></p><p>Утримання між оплатами: 74,4% → 83,2% → 85,6% → 88,9%.</p><p>LTV за 6 тижнів (тріал + 5 оплат): <strong>$4.11 на користувача тріалу</strong>.</p><div class="points subscription-points"><div class="point"><img class="part-image" src="assets/images/cases/email-subscription/subscription-presentation-slide-08.png" alt="Оригінальний слайд презентації: воронка підписки та LTV" width="1440" height="810" loading="lazy"></div></div></div>',
+          },
+        },
+        {
+          id: "segments",
+          h: { en: "User segmentation", uk: "Сегментація користувачів" },
+          images: [
+            {
+              src: "assets/images/cases/email-subscription/subscription-presentation-slide-09.png",
+              alt: {
+                en: "Original presentation slide: regional conversion and net LTV",
+                uk: "Оригінальний слайд презентації: конверсія та чистий LTV за регіонами",
+              },
+              width: 1440,
+              height: 810,
+            },
+            {
+              src: "assets/images/cases/email-subscription/subscription-presentation-slide-10.png",
+              alt: {
+                en: "Original presentation slide: conversion and refund analysis by user segment",
+                uk: "Оригінальний слайд презентації: аналіз конверсії та повернень за сегментами",
+              },
+              width: 1440,
+              height: 810,
+            },
+          ],
+          body: {
+            en: '<div class="prose"><p>I compared conversion (CR1), net LTV, and refund rates across segments and drew the following conclusions.</p><h3>2. Geo segmentation (CR1, CR2, LTV)</h3><div class="case-data-table-wrap"><table class="case-data-table"><thead><tr><th>Region</th><th>Share of trials</th><th>Trial → 1st payment</th><th>1st → 2nd</th><th>Net LTV</th></tr></thead><tbody><tr><th scope="row">Tier 1 (US, UK, AU, CA)</th><td>25.5%</td><td>42.6%</td><td>78.5%</td><td>$5.22</td></tr><tr><th scope="row">Rich West</th><td>6.9%</td><td>40.6%</td><td>79.6%</td><td>$4.93</td></tr><tr><th scope="row">Other (Rest of World)</th><td>63.5%</td><td>31.6%</td><td>72.1%</td><td>$3.64</td></tr><tr><th scope="row">Spanish-speaking</th><td>4.1%</td><td>31.6%</td><td>62.8%</td><td>$3.13</td></tr></tbody></table></div><ul><li>Most of the volume (63.5%) comes from the segment with the second-lowest LTV.</li><li>Spanish-speaking countries have both the lowest conversion and the weakest first renewal.</li><li>Spanish-language users overall convert at 40.0%, so the gap looks driven by the region (most likely purchasing power), not the language. This needs testing.</li></ul><h3>3. Other user groups</h3><p>I identified four important behavioral patterns across different user groups:</p><ul><li><strong>iOS version:</strong> iOS 18 converts at 36.1% (2,963 users), iOS 17 at 25.5% (321 users).</li><li><strong>System theme:</strong> light 38.2% (1,981 users), dark 33.9% (1,274 users).</li><li><strong>Language/region:</strong> Spanish-language users in Tier 1 40.0%, overall average 35.0%, Spanish region 31.6%, Turkish 25.0%, Japanese 23.3%.</li><li><strong>Refunds:</strong> 346 refunds (8.8%), all on paid subscriptions. </li></ul></div>',
+            uk: '<div class="prose"><p>Я порівняла конверсію (CR1), чистий LTV і частку повернень коштів у різних сегментах та сформулювала такі висновки.</p><h3>2. Географічна сегментація (CR1, CR2, LTV)</h3><div class="case-data-table-wrap"><table class="case-data-table"><thead><tr><th>Регіон</th><th>Частка тріалів</th><th>Тріал → перша оплата</th><th>Перша → друга</th><th>Чистий LTV</th></tr></thead><tbody><tr><th scope="row">Tier 1 (США, Велика Британія, Австралія, Канада)</th><td>25,5%</td><td>42,6%</td><td>78,5%</td><td>$5.22</td></tr><tr><th scope="row">Багаті країни Заходу</th><td>6,9%</td><td>40,6%</td><td>79,6%</td><td>$4.93</td></tr><tr><th scope="row">Інші (решта світу)</th><td>63,5%</td><td>31,6%</td><td>72,1%</td><td>$3.64</td></tr><tr><th scope="row">Іспаномовні країни</th><td>4,1%</td><td>31,6%</td><td>62,8%</td><td>$3.13</td></tr></tbody></table></div><ul><li>Найбільша частка користувачів (63,5%) припадає на сегмент із другим найнижчим LTV.</li><li>В іспаномовних країнах найнижча конверсія та найслабше перше поновлення.</li><li>Загальна конверсія іспаномовних користувачів — 40,0%, тож розрив, імовірно, пов’язаний із регіоном (можливо, купівельною спроможністю), а не з мовою. Це потрібно перевірити.</li></ul><h3>3. Інші групи користувачів</h3><p>Я визначила чотири важливі поведінкові закономірності в різних групах користувачів:</p><ul><li><strong>Версія iOS:</strong> конверсія на iOS 18 — 36,1% (2 963 користувачі), на iOS 17 — 25,5% (321 користувач).</li><li><strong>Тема системи:</strong> світла — 38,2% (1 981 користувач), темна — 33,9% (1 274 користувачі).</li><li><strong>Мова/регіон:</strong> іспаномовні користувачі Tier 1 — 40,0%, середній показник — 35,0%, іспаномовний регіон — 31,6%, турецька — 25,0%, японська — 23,3%.</li><li><strong>Повернення коштів:</strong> 346 повернень (8,8%) — усі за платними підписками. У Tier 1 частка була найвищою серед основних сегментів (9,5%), а з кожною оплатою знизилася з 10,3% до 7,3% — це може свідчити про вищу лояльність тих, хто залишається довше.</li></ul></div>',
+          },
+        },
+        {
+          id: "cohort-forecast",
+          h: {
+            en: "Cohort revenue projection",
+            uk: "Прогноз доходу когорти",
+          },
+          images: [
+            {
+              src: "assets/images/cases/email-subscription/subscription-presentation-slide-11.png",
+              alt: {
+                en: "Original presentation slide: June 2025 cohort revenue projection",
+                uk: "Оригінальний слайд презентації: прогноз доходу когорти червня 2025 року",
+              },
+              width: 1440,
+              height: 810,
+            },
+          ],
+          body: {
+            en: '<div class="prose"><p>For the June 2025 cohort, 3,935 payments generated $13,733 net of Apple’s 30% commission. Projecting from observed weekly retention of 88–90%, I estimate <strong>$28–30K by month 6 and $31–33K by month 12</strong>. About 80% of lifetime revenue is realized in the first six months, so early conversion and retention have the greatest impact on annual LTV.</p></div>',
+            uk: '<div class="prose"><p>Когорта червня 2025 року здійснила 3 935 оплат і принесла $13 733 після комісії Apple у 30%. На основі спостережуваного тижневого утримання на рівні 88–90% прогнозую <strong>$28–30K до шостого місяця та $31–33K до дванадцятого</strong>. Близько 80% доходу за весь життєвий цикл надходить протягом перших шести місяців, тому рання конверсія й утримання найбільше впливають на річний LTV.</p></div>',
           },
         },
         {
           id: "hypotheses",
-          h: { en: "Hypotheses", uk: "Гіпотези" },
+          h: {
+            en: "Growth hypotheses",
+            uk: "Гіпотези зростання",
+          },
           body: {
-            en: '<div class="prose"><p>Focus growth on regional pricing, early conversion, and renewal retention.</p><ol><li><strong>Introduce regional pricing for Spanish-speaking regions.</strong> First, test Purchasing Power Parity (PPP) pricing. Spanish-language users convert at 40%, while Spanish-region conversion is 31.6%, suggesting price sensitivity. Adjusted pricing could increase trial-to-paid conversion by 6–8 percentage points and lift regional LTV.</li><li><strong>Personalize onboarding by region.</strong> Behavioral differences across geographies suggest a one-size-fits-all flow underperforms. Tailored value communication and localized social proof could increase overall conversion by 3–5 percentage points.</li><li><strong>Optimize renewal and cancellation flows.</strong> First-to-second purchase retention is 74.4%. Pre-renewal reminders and retention incentives could increase it by 3–5 percentage points, compounding long-term LTV.</li></ol></div>',
-            uk: '<div class="prose"><p>Зосередити зростання на регіональному ціноутворенні, ранній конверсії та утриманні під час поновлення підписки.</p><ol><li><strong>Запровадити регіональні ціни для іспаномовних регіонів.</strong> Спершу протестувати ціноутворення за паритетом купівельної спроможності (PPP). Конверсія іспаномовних користувачів становить 40%, тоді як у користувачів з іспаномовних регіонів — 31,6%, що може свідчити про чутливість до ціни. Скоригована ціна може підвищити конверсію з тріалу в оплату на 6–8 відсоткових пунктів і збільшити регіональний LTV.</li><li><strong>Персоналізувати онбординг для кожного регіону.</strong> Відмінності в поведінці користувачів у різних регіонах свідчать, що універсальний сценарій може працювати гірше. Адаптована комунікація цінності та локальний соціальний доказ можуть підвищити загальну конверсію на 3–5 відсоткових пунктів.</li><li><strong>Оптимізувати поновлення підписки та сценарій скасування.</strong> Утримання між першою та другою оплатами становить 74,4%. Нагадування перед поновленням і стимули для продовження підписки можуть підвищити цей показник на 3–5 відсоткових пунктів і поступово збільшити довгостроковий LTV.</li></ol></div>',
+            en: '<div class="prose"><p>Based on the funnel and segment analysis, I proposed three product hypotheses, each with a target metric and expected uplift.</p></div><div class="points"><div class="point"><h3>1. Regional (PPP) pricing for Spanish-speaking countries</h3><p><strong>Metric:</strong> trial → 1st payment. <strong>Expected uplift:</strong> +6–8 pp in this segment.</p></div><div class="point"><h3>2. Region-specific onboarding (localized value messaging and social proof)</h3><p><strong>Metric:</strong> overall trial → 1st payment. <strong>Expected uplift:</strong> +3–5 pp.</p></div><div class="point"><h3>3. Pre-renewal reminders and a retention offer before the 2nd payment</h3><p><strong>Metric:</strong> 1st → 2nd payment retention. <strong>Expected uplift:</strong> +3–5 pp (from 74.4%).</p></div></div>',
+            uk: '<div class="prose"><p>На основі аналізу воронки та сегментів я запропонувала три продуктові гіпотези.</p></div><div class="points"><div class="point"><h3>1. Регіональне ціноутворення (PPP) для іспаномовних країн</h3><p><strong>Метрика:</strong> тріал → перша оплата. <strong>Очікуваний приріст:</strong> +6–8 в. п. у цьому сегменті.</p></div><div class="point"><h3>2. Онбординг з урахуванням регіону (локалізована комунікація цінності та соціальний доказ)</h3><p><strong>Метрика:</strong> загальна конверсія з тріалу в першу оплату. <strong>Очікуваний приріст:</strong> +3–5 в. п.</p></div><div class="point"><h3>3. Нагадування перед поновленням і пропозиція для утримання перед другою оплатою</h3><p><strong>Метрика:</strong> утримання між першою та другою оплатами. <strong>Очікуваний приріст:</strong> +3–5 в. п. (від 74,4%).</p></div></div>',
           },
         },
       ],
       skills: {
         en: [
-          "Email metrics (OR, CTR, CTOR, unsubscribe rate)",
-          "Cost and ROI analysis",
-          "Retention analysis",
-          "Email design analysis",
-          "LTV calculation",
-          "Funnel and cohort analysis",
-          "Segmentation by region and device",
+          "Funnel analysis",
+          "Cohort analysis",
+          "User segment analysis",
+          "Unit economics",
           "Revenue forecasting",
-          "Hypothesis formulation",
+          "Hypothesis",
         ],
         uk: [
-          "Email-метрики (OR, CTR, CTOR, відписки)",
-          "Аналіз витрат і ROI",
-          "Аналіз утримання",
-          "Аналіз дизайну листів",
-          "Розрахунок LTV",
-          "Аналіз воронки та когорт",
-          "Сегментація за регіоном і пристроєм",
+          "Аналіз воронки",
+          "Когортний аналіз",
+          "Аналіз сегментів користувачів",
+          "Юніт-економіка",
           "Прогнозування виручки",
-          "Гіпотези з очікуваним приростом",
+          "Формулювання гіпотез",
         ],
       },
       tools: [],
@@ -344,24 +408,24 @@
           id: "challenge",
           h: { en: "The challenge", uk: "Задача" },
           body: {
-            en: '<div class="prose"><p>Propose an expansion strategy for an existing IT product into an adjacent or entirely new area, and present it to a jury that included C-level leaders from the Genesis ecosystem and partner companies. The team chose <strong>Strava</strong>.</p></div>',
-            uk: '<div class="prose"><p>Запропонувати стратегію розширення наявного IT-продукту в суміжну або зовсім нову сферу й представити її журі, до якого входили C-level керівники з екосистеми Genesis і компаній-партнерів. Команда обрала <strong>Strava</strong>.</p></div>',
+            en: '<div class="prose"><p>Propose an expansion strategy for Strava App into an adjacent or entirely new area, and present it to a jury that included C-level leaders from the Genesis ecosystem and partner companies. The team chose <strong>Strava</strong>.</p></div>',
+            uk: '<div class="prose"><p>Запропонувати стратегію розширення для Strava App у суміжну або зовсім нову сферу й представити її журі, до якого входили C-level керівники з екосистеми Genesis і компаній-партнерів. Команда обрала <strong>Strava</strong>.</p></div>',
           },
         },
         {
           id: "idea",
           h: { en: "The idea", uk: "Ідея" },
           body: {
-            en: '<div class="prose"><p><strong>Strava.Match</strong> matches athletes with training partners based on what they actually do (real pace, time and route from GPS data), not what they say in a profile. Built on three points:</p></div><div class="points points-spaced"><div class="point"><h3>Scale without a partner product</h3><p>Strava al y has 180M athletes, 50M monthly active users and $415M ARR, but no product that connects people in partner-dependent sports (tennis, padel, pickleball, others).</p></div><div class="point"><h3>Partners keep people training</h3><p>Solo athletes quit far more often than those with a partner (43% vs 6% in the cited research).</p></div><div class="point"><h3>A gap in the market</h3><p>Playtomic, MATCHi, Pickleheads, Tinder / Bumble BFF either cover only court sports, one region or one sport, or match on self-reported profiles without behavioral data.</p></div></div>',
+            en: '<div class="prose"><p><strong>Strava.Match</strong> matches athletes with training partners based on what they actually do (real pace, time and route from GPS data), not what they say in a profile. Built on three points:</p></div><div class="points points-spaced"><div class="point"><h3>Scale without a partner product</h3><p>Strava has 180M athletes, 50M monthly active users and $415M ARR, but no product that connects people in partner-dependent sports (tennis, padel, pickleball, others).</p></div><div class="point"><h3>Partners keep people training</h3><p>Solo athletes quit far more often than those with a partner (43% vs 6% in the cited research).</p></div><div class="point"><h3>A gap in the market</h3><p>Playtomic, MATCHi, Pickleheads, Tinder / Bumble BFF either cover only court sports, one region or one sport, or match on self-reported profiles without behavioral data.</p></div></div>',
             uk: '<div class="prose"><p><strong>Strava.Match</strong> підбирає спортсменам партнерів для тренувань за тим, що вони реально роблять (темп, час і маршрут з GPS-даних), а не за тим, що написано в профілі. Ідея спирається на три тези:</p></div><div class="points points-spaced"><div class="point"><h3>Масштаб без продукту для партнерів</h3><p>Strava вже має 180M спортсменів, 50M активних користувачів на місяць і $415M ARR, але немає продукту, що з’єднує людей у видах спорту, де потрібен партнер (теніс, падел, пікбол та інші).</p></div><div class="point"><h3>Партнер утримує в тренуваннях</h3><p>Ті, хто тренується сам, кидають значно частіше, ніж ті, хто має партнера (43% проти 6% у цитованому дослідженні).</p></div><div class="point"><h3>Прогалина на ринку</h3><p>Playtomic, MATCHi, Pickleheads, Tinder / Bumble BFF або покривають лише кортові види спорту, один регіон чи один вид спорту, або підбирають за анкетою без поведінкових даних.</p></div></div>',
           },
         },
         {
           id: "my-part",
-          h: { en: "My part", uk: "Моя частина" },
+          h: { en: "What I did", uk: "Моя частина" },
           body: {
-            en: '<div class="prose"><ul><li><strong>Product analysis:</strong> Strava’s core user flows and functionality, and which existing features (Clubs, Flyby, Beacon, Segments) can carry the new layer.</li><li><strong>Competitor analysis:</strong> direct and adjacent players, what each does and cannot do, and Strava.Match’s position among them.</li><li><strong>Clickable prototype:</strong> the new-audience flow from first launch and pricing to discovering a match, sending a request, chat, joint activity and rating.</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://www.figma.com/make/FMdeK9bwFecVGaJDwxYBc5/STRAVA.MATCH?p=f&amp;fullscreen=1" target="_blank" rel="noopener noreferrer">Try the interactive prototype <span class="arr">→</span></a></div>',
-            uk: '<div class="prose"><ul><li><strong>Аналіз продукту:</strong> основні користувацькі сценарії та функціональність Strava, а також які наявні функції (Clubs, Flyby, Beacon, Segments) можуть нести новий шар.</li><li><strong>Аналіз конкурентів:</strong> прямі й суміжні гравці, що кожен уміє і чого не вміє, та позиція Strava.Match серед них.</li><li><strong>Клікабельний прототип:</strong> сценарій нової аудиторії від першого запуску й ціноутворення до пошуку пари, запиту, чату, спільного тренування та оцінки, а також граничні стани (наявний Premium, холодний старт, безпека й скарга, нагадування про тріал, paywall).</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://www.figma.com/make/FMdeK9bwFecVGaJDwxYBc5/STRAVA.MATCH?p=f&amp;fullscreen=1" target="_blank" rel="noopener noreferrer">Спробувати інтерактивний прототип <span class="arr">→</span></a></div>',
+            en: '<div class="prose"><ul><li><strong>Product analysis:</strong> Strava’s core user flows and functionality, and which existing features (Clubs, Flyby, Beacon, Segments) can carry the new layer.</li><li><strong>Competitor analysis:</strong> direct and adjacent players, what each does and cannot do, and Strava.Match’s position among them.</li><li><strong>Clickable prototype:</strong> the new-audience flow from first launch and pricing to discovering a match, sending a request, chat, joint activity and rating.</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://www.figma.com/make/FMdeK9bwFecVGaJDwxYBc5/STRAVA.MATCH?p=f&amp;fullscreen=1" target="_blank" rel="noopener noreferrer">Try the interactive prototype <span class="arr">↗</span></a><a class="btn btn-primary" href="assets/presentations/Strava%20Final%20Presentation.pdf" target="_blank" rel="noopener noreferrer">Team Presentation <span class="arr">↗</span></a></div>',
+            uk: '<div class="prose"><ul><li><strong>Аналіз продукту:</strong> основні користувацькі сценарії та функціональність Strava, а також які наявні функції (Clubs, Flyby, Beacon, Segments) можуть нести новий шар.</li><li><strong>Аналіз конкурентів:</strong> прямі й суміжні гравці, що кожен уміє і чого не вміє, та позиція Strava.Match серед них.</li><li><strong>Клікабельний прототип:</strong> сценарій нової аудиторії від першого запуску й ціноутворення до пошуку пари, запиту, чату, спільного тренування та оцінки, а також граничні стани (наявний Premium, холодний старт, безпека й скарга, нагадування про тріал, paywall).</li></ul></div><div class="cta-row cta-row-spaced"><a class="btn btn-primary" href="https://www.figma.com/make/FMdeK9bwFecVGaJDwxYBc5/STRAVA.MATCH?p=f&amp;fullscreen=1" target="_blank" rel="noopener noreferrer">Спробувати інтерактивний прототип <span class="arr">↗</span></a><a class="btn btn-primary" href="assets/presentations/Strava%20Final%20Presentation.pdf" target="_blank" rel="noopener noreferrer">Командна презентація <span class="arr">↗</span></a></div>',
           },
         },
       ],
@@ -426,7 +490,10 @@
       ],
     },
     {
-      g: { en: "Product Analytics & Metrics", uk: "Продуктова аналітика та метрики" },
+      g: {
+        en: "Product Analytics & Metrics",
+        uk: "Продуктова аналітика та метрики",
+      },
       wide: true,
       items: [
         {

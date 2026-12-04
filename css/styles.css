@@ -841,6 +841,16 @@ button.tag[aria-pressed="true"] {
 }
 
 /* covers */
+.cv-dropoff {
+  background: #f8e4ed;
+}
+.cv-dropoff img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .cv-tam {
   display: grid;
   place-items: center;
@@ -1299,6 +1309,17 @@ html.js .rec.rv.in:hover {
   font-weight: 500;
   letter-spacing: -0.05em;
 }
+.work-together-title {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: work-together-enter 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 180ms forwards;
+}
+@keyframes work-together-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .contact .lead {
   color: var(--muted);
   font-size: 18px;
@@ -1473,9 +1494,9 @@ html.js .rec.rv.in:hover {
 .meta-row {
   display: grid;
   gap: 14px;
-  padding: 20px 0 0;
-  border-top: 1px solid var(--border);
-  margin-top: 8px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 0;
 }
 .meta-row .item {
   display: grid;
@@ -1494,6 +1515,7 @@ html.js .rec.rv.in:hover {
 .case-visual .cover {
   aspect-ratio: 16 / 8;
 }
+
 .case-visual .circles {
   max-width: 620px;
 }
@@ -1581,6 +1603,39 @@ main:focus {
   line-height: 1.7;
   color: var(--muted);
   max-width: 68ch;
+}
+.cs .prose {
+  max-width: none;
+  width: 100%;
+}
+.case-data-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.case-data-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.case-data-table th,
+.case-data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.case-data-table thead th {
+  border-bottom: 2px solid var(--cover);
+  color: var(--cover);
+  font-weight: 600;
+}
+.case-data-table tbody th {
+  color: var(--text);
+  font-weight: 500;
 }
 .prose strong {
   color: var(--text);
@@ -1985,6 +2040,15 @@ html.js .rv.in {
   }
 }
 @media (max-width: 559px) {
+  .case-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-hero .meta-row {
+    justify-items: start;
+  }
+  .case-hero .meta-row .item {
+    justify-items: start;
+  }
   .btn {
     white-space: normal;
     text-align: center;
@@ -2242,5 +2306,251 @@ html.js .rv.in {
   html.js .rv {
     opacity: 1;
     translate: none;
+  }
+  .work-together-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Case spacing helpers (used in data.js, were missing) */
+.prose-spaced,
+.points-spaced,
+.cta-row-spaced {
+  margin-top: 16px;
+}
+.cs .stats + .cta-row,
+.cs .creative-gallery + .cta-row {
+  margin-top: 20px;
+}
+
+.point .point-list {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.point .point-list strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.point p + p {
+  margin-top: 10px;
+}
+
+/* ================= Paws game ================= */
+.paw-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13px/1 var(--font-accent);
+  font-variant-numeric: tabular-nums;
+}
+.paw-count svg {
+  width: 16px;
+  height: 16px;
+  color: var(--cover);
+}
+.paw-count.done {
+  border-color: var(--cover);
+}
+.paw-count.bump {
+  animation: paw-bump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes paw-bump {
+  50% {
+    transform: scale(1.25);
+  }
+}
+.paw-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  color: var(--cover);
+  transform: rotate(-14deg);
+  animation: paw-stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes paw-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2) rotate(-30deg);
+  }
+}
+.paw-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: min(360px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 40px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.paw-toast.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.paw-toast img {
+  flex: none;
+  width: 64px;
+  height: 57px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.paw-toast p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.paw-actions {
+  margin-top: 10px;
+}
+.paw-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cover-soft);
+  color: var(--cover);
+}
+.paw-badge svg {
+  width: 20px;
+  height: 20px;
+}
+.paw-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.paw-x:hover {
+  color: var(--text);
+}
+.paw-x svg {
+  width: 16px;
+  height: 16px;
+}
+.paw-toast.big {
+  flex-direction: column;
+  gap: 8px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 16px 16px 18px;
+  text-align: center;
+}
+.paw-toast.big img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 439 / 390;
+  margin-bottom: 4px;
+}
+.paw-toast .paw-title {
+  font: 600 18px/1.3 var(--font-accent);
+}
+.paw-toast.big p:not(.paw-title) {
+  color: var(--muted);
+}
+.paw-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+@media (max-width: 559px) {
+  .paw-count {
+    position: relative;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .paw-count > span[aria-hidden] {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    min-width: 26px;
+    height: 18px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--cover);
+    color: var(--on-cover);
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paw-count.bump,
+  .paw-stamp {
+    animation: none;
+  }
+  .paw-toast {
+    transition: none;
+  }
+}
+@media (max-width: 359px) {
+  .paw-count {
+    display: none;
+  }
+}
+
+/* Paws intro toast sits at the top right, under the header */
+.paw-toast:has([data-paw-start]) {
+  top: calc(var(--header-h) + 12px);
+  bottom: auto;
+  transform: translateY(-16px);
+}
+.paw-toast.show:has([data-paw-start]) {
+  transform: none;
+}
+
+/* Small phones (iPhone SE, 360–389px): keep the name readable next to the header controls */
+@media (max-width: 389px) {
+  .tools {
+    gap: 4px;
+  }
+  .header .icon-btn,
+  .paw-count {
+    width: 34px;
+    height: 34px;
+  }
+  .seg button {
+    padding: 6px 7px;
   }
 }

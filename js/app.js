@@ -40,6 +40,9 @@ function tamCircles() {
     '<div class="c c3"><div><small>SOM</small><b>$5–25M</b></div></div></div></div>';
 }
 function cover(c) {
+  if (c.cover === 'dropoff') {
+    return '<div class="cover cv-dropoff" aria-hidden="true"><img src="assets/images/cases/email-subscription/email-subscription-funnel-cover.png" alt="" loading="lazy" width="768" height="949"></div>';
+  }
   if (c.cover === 'tam') return tamCircles();
   if (c.cover === 'bars') {
     return '<div class="cover cv-bars" aria-hidden="true">' + REVIEWS.slice(0, 4).map(function (r) {
@@ -96,7 +99,7 @@ function renderHome() {
           '</div><span class="cases-coming-star star-one">✳</span><span class="cases-coming-star star-two">✳</span>' +
         '</div><div class="case-body"><h3 class="case-title">' + u('workTogetherTitle') + '</h3>' +
           '<p class="case-line">' + u('workTogetherLead') + '</p>' +
-          '<div class="card-foot"><a class="btn btn-primary btn-sm cases-cta" href="https://t.me/millway_o" target="_blank" rel="noopener noreferrer">' + u('workTogetherCta') + ' <span class="arr" aria-hidden="true">→</span></a></div>' +
+          '<div class="card-foot"><a class="btn btn-primary btn-sm cases-cta" href="https://t.me/millway_o" target="_blank" rel="noopener noreferrer">' + u('workTogetherCta') + ' <span class="arr" aria-hidden="true">↗</span></a></div>' +
         '</div></article></div><p class="empty-note" id="emptyNote" hidden>' + u('empty') + '</p></div></section>' +
 
   '<section class="block" id="skills" data-sec="skills"><div class="wrap"><div class="sec-head rv"><h2 class="sec-title">' + u('skillsTitle') + '</h2></div>' +
@@ -157,23 +160,27 @@ function renderCase(c) {
     '</div>';
   var body = secs.map(function (s) {
     var b = t(s.body).replace('__TAM__', tamCircles()).replace('__BARS__', reviewBars()).replace('__LUNA__', luna);
+    if (s.images && s.images.length) {
+      b += '<div class="points">' + s.images.map(function (image) {
+        return '<div class="point"><img class="part-image" src="' + image.src + '" alt="' + t(image.alt) + '" width="' + image.width + '" height="' + image.height + '" loading="lazy"></div>';
+      }).join('') + '</div>';
+    }
     return PortfolioBlocks.caseSection(s, b, t);
   }).join('');
   var skills = t(c.skills).map(function (s) { return '<span class="tag skill">' + s + '</span>'; }).join('');
-  var tools = c.tools.map(function (s) { return '<span class="tag tool">' + s + '</span>'; }).join('');
   var list = c.artifacts.filter(function (a) { return a.url; });
   var arts = list.map(function (a) { return '<a class="btn btn-primary" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' + t(a.label) + ' <span class="arr" aria-hidden="true">↗</span></a>'; }).join('');
   var docs = list.length ? '<div class="cta-row rv" style="margin-top:0">' + arts + '</div>' : '';
-  var kit = '<section class="cs kit rv" id="s-kit"><h2>' + (tools ? u('skillsLbl') + ' · ' + u('toolsLbl') : u('skillsLbl')) + '</h2>' +
-    '<div class="kit-row"><p class="eyebrow">' + u('skillsLbl') + '</p><div class="tags">' + skills + '</div></div>' +
-    (tools ? '<div class="kit-row"><p class="eyebrow">' + u('toolsLbl') + '</p><div class="tags">' + tools + '</div></div>' : '') + '</section>';
+  var kit = '<section class="cs kit rv" id="s-kit"><h2>' + u('skillsLbl') + '</h2>' +
+    '<div class="kit-row"><p class="eyebrow">' + u('skillsLbl') + '</p><div class="tags">' + skills + '</div></div></section>';
   var toc = secs.map(function (s) { return '<li><a href="#s-' + s.id + '" data-toc="s-' + s.id + '">' + t(s.h).replace(/^(Part|Частина) 2 — .*/, lang === 'uk' ? 'Залучення' : 'Acquisition') + '</a></li>'; }).join('') +
     '<li><a href="#s-kit" data-toc="s-kit">' + u('skillsLbl') + '</a></li>';
 
   return '<article class="case-page"><div class="wrap">' +
     '<a class="back" href="#/cases"><span aria-hidden="true">←</span> ' + u('allCases') + '</a>' +
-    '<header class="case-hero rv"><h1 tabindex="-1">' + t(c.title) + '</h1>' + (lead ? '<p class="lead">' + lead + '</p>' : '') +
+    '<header class="case-hero rv"><h1 tabindex="-1">' + t(c.title) + '</h1>' +
       (c.team ? '<div class="meta-row"><div class="item"><p class="eyebrow">' + u('format') + '</p><p><span class="badge">' + u(c.teamLabel || 'teamProject') + '</span></p></div></div>' : '') +
+      (lead ? '<p class="lead">' + lead + '</p>' : '') +
       '</header>' + visual +
     '<div class="case-layout"><nav class="toc" aria-label="' + u('story') + '"><p class="eyebrow">' + u('story') + '</p><ol>' + toc + '</ol></nav>' +
     '<div class="case-sections">' + body + docs + kit +
@@ -256,6 +263,7 @@ function render(scroll) {
     setActive(sec || 'home');
     watchSections();
   }
+  pawAfterRender(r);
   observeReveal();
   closeMenu();
 }
@@ -344,7 +352,7 @@ document.addEventListener('click', function (e) {
     gtag('event', 'language_change', { language: languageButton.dataset.lang });
   }
   if (contactLink) {
-    var contactLocation = contactLink.closest('#header') ? 'header' : (contactLink.closest('#contact-footer') ? 'footer' : (contactLink.closest('.hero-cta') ? 'hero' : ''));
+    var contactLocation = contactLink.closest('#header') ? 'header' : (contactLink.closest('#contact-footer') ? 'footer' : (contactLink.closest('.hero-cta') ? 'hero' : (contactLink.closest('#pawToast') ? 'paws' : '')));
     if (contactLocation && typeof gtag === 'function') {
       gtag('event', 'contact_click', {
         method: contactLink.getAttribute('href').indexOf('mailto:') === 0 ? 'email' : (contactLink.getAttribute('href').indexOf('t.me/') > -1 ? 'telegram' : 'linkedin'),
@@ -439,6 +447,122 @@ window.addEventListener('hashchange', function () {
       page_path: location.hash || '/'
     });
   }
+});
+
+/* ================= paws game: read every case to collect a paw ================= */
+var PAW_KEY = 'pawsRead', PAW_INTRO_KEY = 'pawsIntroSeen';
+var PAW_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.4"/><ellipse cx="5.2" cy="10.2" rx="2.2" ry="2.8" transform="rotate(-18 5.2 10.2)"/><ellipse cx="9.4" cy="5.8" rx="2.2" ry="2.9" transform="rotate(-6 9.4 5.8)"/><ellipse cx="14.6" cy="5.8" rx="2.2" ry="2.9" transform="rotate(6 14.6 5.8)"/><ellipse cx="18.8" cy="10.2" rx="2.2" ry="2.8" transform="rotate(18 18.8 10.2)"/></svg>';
+var PAW_TOTAL = CASES.length;
+var paws = [];
+try { paws = JSON.parse(localStorage.getItem(PAW_KEY) || '[]').filter(function (id) { return !!caseById(id); }); } catch (e) { paws = []; }
+var pawSpy = null, pawToastTimer = null;
+
+function pawText(k) { return u(k).replace(/\{n\}/g, paws.length).replace(/\{t\}/g, PAW_TOTAL); }
+function pawSave() { try { localStorage.setItem(PAW_KEY, JSON.stringify(paws)); } catch (e) {} }
+function pawCounter(bump) {
+  var tools = $('.tools'); if (!tools) return;
+  var el = $('#pawCount');
+  if (!el) {
+    el = document.createElement('span'); el.id = 'pawCount'; el.className = 'paw-count';
+    var anchor = $('.in-btn', tools);
+    if (anchor && anchor.nextSibling) tools.insertBefore(el, anchor.nextSibling);
+    else tools.insertBefore(el, $('#menuBtn', tools));
+  }
+  el.innerHTML = PAW_SVG + '<span aria-hidden="true">' + paws.length + '/' + PAW_TOTAL + '</span><span class="sr-only">' + pawText('pawCount') + '</span>';
+  el.title = pawText('pawCount');
+  el.classList.toggle('done', paws.length >= PAW_TOTAL);
+  if (bump && !reduce) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+}
+function pawMarkCards() {
+  $$('.case-card').forEach(function (card) {
+    var has = paws.indexOf(card.dataset.id) > -1, st = $('.paw-stamp', card);
+    if (has && !st) { st = document.createElement('span'); st.className = 'paw-stamp'; st.innerHTML = PAW_SVG; card.appendChild(st); }
+    if (!has && st) st.remove();
+  });
+}
+function pawToast(html, opts) {
+  opts = opts || {};
+  var el = $('#pawToast');
+  if (!el) { el = document.createElement('div'); el.id = 'pawToast'; el.className = 'paw-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+  window.clearTimeout(pawToastTimer);
+  el.classList.toggle('big', !!opts.big);
+  el.innerHTML = html + '<button type="button" class="paw-x" data-paw-close aria-label="' + u('pawClose') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  requestAnimationFrame(function () { el.classList.add('show'); });
+  if (opts.auto) pawToastTimer = window.setTimeout(pawHide, opts.auto);
+}
+function pawHide() { var el = $('#pawToast'); if (el) el.classList.remove('show'); }
+function pawIntro() {
+  var seen = false; try { seen = localStorage.getItem(PAW_INTRO_KEY) === '1'; } catch (e) {}
+  if (seen || paws.length >= PAW_TOTAL) return;
+  try { localStorage.setItem(PAW_INTRO_KEY, '1'); } catch (e) {}
+  window.setTimeout(function () {
+    pawToast('<img src="assets/animations/tuxedo-cat-laptop-still.jpg" alt="" width="64" height="57"><div><p>' + pawText('pawIntro') + '</p><div class="paw-actions"><a class="btn btn-primary btn-sm" href="#/cases" data-paw-start>' + u('pawStart') + '</a></div></div>');
+  }, 1200);
+}
+function pawEarn(id) {
+  if (paws.indexOf(id) > -1) return;
+  paws.push(id); pawSave(); pawCounter(true);
+  if (typeof gtag === 'function') gtag('event', 'paw_collected', { case_id: id, paws: paws.length });
+  if (paws.length >= PAW_TOTAL) { pawCelebrate(); return; }
+  pawToast('<span class="paw-badge">' + PAW_SVG + '</span><p>' + pawText('pawGot') + '</p>', { auto: 3500 });
+}
+function pawCelebrate() {
+  var gif = reduce ? 'assets/animations/tuxedo-cat-laptop-still.jpg' : 'assets/animations/Kitten%E2%80%99s%20Pink%20Laptop%20Celebration%20(1).gif';
+  pawToast('<img src="' + gif + '" alt="' + u('pawCatAlt') + '" width="439" height="390"><p class="paw-title">' + pawText('pawDoneTitle') + '</p><p>' + u('pawDoneText') + '</p><div class="paw-actions"><a class="btn btn-primary btn-sm" href="https://t.me/millway_o" target="_blank" rel="noopener noreferrer" data-paw-close>' + u('contactMe') + '</a></div>', { big: true });
+  if (typeof gtag === 'function') gtag('event', 'paws_complete');
+  if (reduce) return;
+  pawConfetti();
+}
+function pawConfetti() {
+  var cv = document.createElement('canvas');
+  cv.className = 'paw-confetti-canvas';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  var W = window.innerWidth, H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+  var colors = ['#f08aa5', '#f4c0d1', '#d4537e', '#afa9ec', '#fac775', '#9fe1cb'];
+  var count = Math.min(220, Math.round(W * H / 6000)), parts = [];
+  for (var i = 0; i < count; i++) {
+    parts.push({
+      x: Math.random() * W, y: -20 - Math.random() * H,
+      vx: (Math.random() - 0.5) * 1.5, vy: 1.5 + Math.random() * 2.5,
+      r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, t: Math.random() * 6.28,
+      w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+      c: colors[(Math.random() * colors.length) | 0], round: Math.random() < 0.25
+    });
+  }
+  (function frame() {
+    ctx.clearRect(0, 0, W, H);
+    parts.forEach(function (p) {
+      p.vy = Math.min(p.vy + 0.05, 5); p.t += 0.1; p.r += p.vr;
+      p.x += p.vx + Math.sin(p.t) * 0.7; p.y += p.vy;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2.4, 0, 6.28); ctx.fill(); }
+      else { ctx.scale(1, Math.cos(p.t)); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      ctx.restore();
+    });
+    parts = parts.filter(function (p) { return p.y < H + 30; });
+    if (parts.length) requestAnimationFrame(frame); else cv.remove();
+  })();
+}
+function pawAfterRender(r) {
+  pawCounter(false);
+  if (pawSpy) { pawSpy.disconnect(); pawSpy = null; }
+  if (r.view === 'case') {
+    var kit = $('#s-kit'); if (!kit) return;
+    if (!('IntersectionObserver' in window)) { pawEarn(r.id); return; }
+    pawSpy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { pawEarn(r.id); pawSpy.disconnect(); } });
+    }, { threshold: 0.2 });
+    pawSpy.observe(kit);
+  } else if (r.view === 'home') {
+    pawMarkCards();
+    pawIntro();
+  }
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-paw-close]') || e.target.closest('[data-paw-start]')) pawHide();
 });
 
 $('#year').textContent = new Date().getFullYear();

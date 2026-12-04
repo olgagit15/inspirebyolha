@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="This site is under maintenance. Please come back soon."
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>Site Update</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/icons/glossy-pink-paw.png"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #000;
+        --surface: #141414;
+        --surface-shadow: #1b1b1b;
+        --ink: #f2f2f2;
+        --muted: #b0b0b0;
+        --accent: #f08aa5;
+        --accent-soft: #36232a;
+        --ground: #2a2a2a;
+        --line: #2a2a2a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        min-height: 100%;
+        background: var(--page);
+        color-scheme: dark;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 48px 24px 24px;
+        display: grid;
+        place-items: center;
+        background: var(--page);
+        color: var(--ink);
+        font-family:
+          ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+        text-align: center;
+      }
+
+      main {
+        width: min(100%, 840px);
+        margin: auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 13px;
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.15rem, 6vw, 3.8rem);
+        font-weight: 720;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .scene {
+        position: relative;
+        width: min(100%, 439px);
+        aspect-ratio: 439 / 390;
+        margin: 18px auto 17px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: #101012;
+        box-shadow: 0 18px 55px color-mix(in srgb, var(--ink) 12%, transparent);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .cat {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+      }
+
+      .counter {
+        display: inline-flex;
+        min-height: 39px;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 8px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .counter strong {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .ear-right {
+        animation-delay: 2.6s;
+      }
+
+      .counter svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--accent);
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 34px 16px 22px;
+        }
+
+        .scene {
+          margin-top: 22px;
+          border-radius: 24px;
+        }
+
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">A little pause to make things better</p>
+      <h1>Site under maintenance</h1>
+
+      <div
+        class="scene"
+        id="scene"
+        role="button"
+        tabindex="0"
+        aria-label="A cat working at a laptop. Click or tap anywhere to encourage it."
+      >
+        <picture>
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcset="assets/animations/tuxedo-cat-laptop-still.jpg"
+            type="image/jpeg"
+          />
+          <img
+            class="cat"
+            id="cat"
+            src="assets/animations/Kitten%E2%80%99s%20Pink%20Laptop%20Typing%20Animation.gif"
+            alt="A tuxedo cat happily working at a pink laptop"
+            width="439"
+            height="390"
+          />
+        </picture>
+      </div>
+
+      <p class="counter" aria-live="polite">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14v9H3zM6 8.5h1m2 0h1m2 0h1m2 0h.5M6 11.5h1m2 0h1m2 0h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Typing bursts: <strong id="score">0</strong></span>
+      </p>
+      <footer class="hint">Click or tap anywhere to give the cat a boost</footer>
+    </main>
+
+    <script>
+      (() => {
+        const scene = document.getElementById("scene");
+        const cat = document.getElementById("cat");
+        const scoreLabel = document.getElementById("score");
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        let score = 0;
+        let encouragement = null;
+
+        function boostTyping() {
+          score += 1;
+          scoreLabel.textContent = String(score);
+          if (reducedMotion.matches) return;
+
+          encouragement?.cancel();
+          encouragement = cat.animate(
+            [
+              { transform: "translate(-50%, -50%) scale(1)" },
+              { transform: "translate(-50%, -50%) scale(1.035)" },
+              { transform: "translate(-50%, -50%) scale(1)" },
+            ],
+            { duration: 420, easing: "ease-out" },
+          );
+        }
+
+        document.addEventListener("click", boostTyping);
+        scene.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            scene.click();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

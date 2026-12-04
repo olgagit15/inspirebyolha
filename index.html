@@ -1,239 +1,214 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-3KGC2RVNBZ"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-3KGC2RVNBZ");
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="This site is under maintenance. Please come back soon."
-    />
-    <meta name="theme-color" content="#000000" />
-    <title>Site Update</title>
+    <title>Olga Tereshchenko — Product Manager</title>
     <link
       rel="icon"
       type="image/png"
       href="assets/icons/glossy-pink-paw.png"
     />
-    <style>
-      :root {
-        color-scheme: dark;
-        --page: #000;
-        --surface: #141414;
-        --surface-shadow: #1b1b1b;
-        --ink: #f2f2f2;
-        --muted: #b0b0b0;
-        --accent: #f08aa5;
-        --accent-soft: #36232a;
-        --ground: #2a2a2a;
-        --line: #2a2a2a;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        min-width: 320px;
-        min-height: 100%;
-        background: var(--page);
-        color-scheme: dark;
-      }
-
-      body {
-        min-height: 100vh;
-        min-height: 100svh;
-        margin: 0;
-        padding: 48px 24px 24px;
-        display: grid;
-        place-items: center;
-        background: var(--page);
-        color: var(--ink);
-        font-family:
-          ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
-        text-align: center;
-      }
-
-      main {
-        width: min(100%, 840px);
-        margin: auto;
-      }
-
-      .eyebrow {
-        margin: 0 0 13px;
-        color: var(--accent);
-        font-size: 0.75rem;
-        font-weight: 750;
-        letter-spacing: 0.17em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2.15rem, 6vw, 3.8rem);
-        font-weight: 720;
-        letter-spacing: -0.055em;
-        line-height: 1.08;
-      }
-
-      .scene {
-        position: relative;
-        width: min(100%, 439px);
-        aspect-ratio: 439 / 390;
-        margin: 18px auto 17px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 30px;
-        background: #101012;
-        box-shadow: 0 18px 55px color-mix(in srgb, var(--ink) 12%, transparent);
-        cursor: pointer;
-        touch-action: manipulation;
-      }
-
-      .cat {
-        position: absolute;
-        z-index: 1;
-        top: 50%;
-        left: 50%;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-      }
-
-      .counter {
-        display: inline-flex;
-        min-height: 39px;
-        align-items: center;
-        gap: 8px;
-        margin: 0;
-        padding: 8px 15px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--muted);
-        font-size: 0.91rem;
-      }
-
-      .counter strong {
-        color: var(--ink);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .hint {
-        margin: 12px 0 0;
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-
-      .ear-right {
-        animation-delay: 2.6s;
-      }
-
-      .counter svg {
-        width: 20px;
-        height: 20px;
-        flex: none;
-        color: var(--accent);
-      }
-
-      @media (max-width: 520px) {
-        body {
-          padding: 34px 16px 22px;
-        }
-
-        .scene {
-          margin-top: 22px;
-          border-radius: 24px;
-        }
-
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="eyebrow">A little pause to make things better</p>
-      <h1>Site under maintenance</h1>
-
-      <div
-        class="scene"
-        id="scene"
-        role="button"
-        tabindex="0"
-        aria-label="A cat working at a laptop. Click or tap anywhere to encourage it."
-      >
-        <picture>
-          <source
-            media="(prefers-reduced-motion: reduce)"
-            srcset="assets/animations/tuxedo-cat-laptop-still.jpg"
-            type="image/jpeg"
-          />
-          <img
-            class="cat"
-            id="cat"
-            src="assets/animations/Kitten%E2%80%99s%20Pink%20Laptop%20Typing%20Animation.gif"
-            alt="A tuxedo cat happily working at a pink laptop"
-            width="439"
-            height="390"
-          />
-        </picture>
-      </div>
-
-      <p class="counter" aria-live="polite">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5.5h14v9H3zM6 8.5h1m2 0h1m2 0h1m2 0h.5M6 11.5h1m2 0h1m2 0h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>Typing bursts: <strong id="score">0</strong></span>
-      </p>
-      <footer class="hint">Click or tap anywhere to give the cat a boost</footer>
-    </main>
-
+    <meta
+      name="description"
+      content="Olga Tereshchenko — Product Manager · Business & Product Analyst (AI). Cases in market research, review analysis, subscription analytics and product strategy."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      (() => {
-        const scene = document.getElementById("scene");
-        const cat = document.getElementById("cat");
-        const scoreLabel = document.getElementById("score");
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        );
-        let score = 0;
-        let encouragement = null;
-
-        function boostTyping() {
-          score += 1;
-          scoreLabel.textContent = String(score);
-          if (reducedMotion.matches) return;
-
-          encouragement?.cancel();
-          encouragement = cat.animate(
-            [
-              { transform: "translate(-50%, -50%) scale(1)" },
-              { transform: "translate(-50%, -50%) scale(1.035)" },
-              { transform: "translate(-50%, -50%) scale(1)" },
-            ],
-            { duration: 420, easing: "ease-out" },
-          );
-        }
-
-        document.addEventListener("click", boostTyping);
-        scene.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            scene.click();
-          }
-        });
+      (function () {
+        var d = document.documentElement;
+        var theme = "dark";
+        try {
+          var savedTheme = localStorage.getItem("theme");
+          if (savedTheme === "light" || savedTheme === "dark")
+            theme = savedTheme;
+        } catch (e) {}
+        d.dataset.theme = theme;
+        d.classList.add("js");
       })();
     </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#app" data-i18n="skip">Skip to content</a>
+
+    <header class="header" id="header">
+      <div class="wrap">
+        <a class="logo" href="#/" aria-label="Olga Tereshchenko — home"
+          ><span data-i18n="name">Olga Tereshchenko</span></a
+        >
+        <nav class="nav" id="nav" aria-label="Main"></nav>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="uk" aria-pressed="false">
+              UA
+            </button>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeBtn"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="theme-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+            </svg>
+            <svg
+              class="theme-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+          <a
+            class="icon-btn in-btn"
+            href="https://www.linkedin.com/in/olhatereshchenko/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
+              /></svg
+          ></a>
+          <!-- Open CV button temporarily hidden while CV is being updated. Saved in drafts/open-cv-button.html -->
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 8h16M4 16h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"></nav>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer id="contact-footer">
+      <div class="wrap contact" id="contact">
+        <h2 class="work-together-title" data-i18n="git">Get in touch</h2>
+        <p class="lead rv" data-i18n="gitLead">
+          Open to Product Manager and Business Analyst roles
+        </p>
+        <div class="contact-links rv">
+          <a
+            class="contact-link"
+            href="https://t.me/millway_o"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span>Contact me</span></a
+          >
+        </div>
+        <div class="footer-bar">
+          <span
+            >© <span id="year">2026</span>
+            <span data-i18n="name">Olga Tereshchenko</span> ·
+            <span data-i18n="loc">Bar, Montenegro</span></span
+          >
+          <a
+            class="icon-btn footer-in"
+            href="https://www.linkedin.com/in/olhatereshchenko/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lb" id="lb" aria-label="Image viewer">
+      <button type="button" class="x" id="lbClose" aria-label="Close">×</button>
+      <img id="lbImg" alt="" />
+      <p id="lbCap"></p>
+    </dialog>
+    <dialog class="cvv" id="cvv" aria-labelledby="cvvTitle">
+      <div class="cvv-bar">
+        <p class="cvv-title" id="cvvTitle"></p>
+        <a
+          class="btn btn-primary btn-sm"
+          id="cvvDl"
+          href="assets/documents/Olga_Tereshchenko_CV.pdf"
+          download="Olga_Tereshchenko_CV.pdf"
+          ><span id="cvvDlT"></span>
+          <span class="arr" aria-hidden="true">↓</span></a
+        >
+        <button type="button" class="icon-btn" id="cvvClose">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <iframe
+        class="cvv-frame"
+        id="cvvFrame"
+        title="CV"
+        loading="lazy"
+      ></iframe>
+    </dialog>
+
+    <script src="js/data.js"></script>
+    <script src="js/blocks/case-card.js"></script>
+    <script src="js/blocks/case-section.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
