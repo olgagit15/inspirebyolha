@@ -7,7 +7,16 @@
       name="description"
       content="This site is under maintenance. Please come back soon."
     />
-    <meta name="theme-color" content="#f6f1eb" />
+    <meta
+      name="theme-color"
+      content="#f1f1f0"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0a0a"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>Site under maintenance</title>
     <link
       rel="icon"
@@ -16,29 +25,29 @@
     <style>
       :root {
         color-scheme: light;
-        --page: #f6f1eb;
-        --surface: #fffdfa;
-        --surface-shadow: #e9e0d6;
-        --ink: #34343a;
-        --muted: #77747a;
-        --accent: #d9777f;
-        --accent-soft: #f4d8d7;
-        --ground: #e8dfd7;
-        --line: #e8dfd7;
+        --page: #f1f1f0;
+        --surface: #fff;
+        --surface-shadow: #e5e3e1;
+        --ink: #242424;
+        --muted: #636363;
+        --accent: #d78da3;
+        --accent-soft: #f4e3e8;
+        --ground: #e2e2df;
+        --line: #e2e2df;
       }
 
       @media (prefers-color-scheme: dark) {
         :root {
           color-scheme: dark;
-          --page: #202126;
-          --surface: #292a31;
-          --surface-shadow: #17181d;
-          --ink: #f3eee9;
-          --muted: #b7b0b0;
-          --accent: #f19aa0;
-          --accent-soft: #533a42;
-          --ground: #414047;
-          --line: #414047;
+          --page: #0a0a0a;
+          --surface: #141414;
+          --surface-shadow: #1b1b1b;
+          --ink: #f2f2f2;
+          --muted: #a3a3a3;
+          --accent: #f08aa5;
+          --accent-soft: #36232a;
+          --ground: #2a2a2a;
+          --line: #2a2a2a;
         }
       }
 
@@ -50,6 +59,7 @@
         min-width: 320px;
         min-height: 100%;
         background: var(--page);
+        color-scheme: light dark;
       }
 
       body {
@@ -90,102 +100,33 @@
         line-height: 1.08;
       }
 
-      .intro {
-        max-width: 550px;
-        margin: 17px auto 0;
-        color: var(--muted);
-        font-size: clamp(1rem, 2.4vw, 1.13rem);
-        line-height: 1.7;
-      }
-
       .scene {
         position: relative;
-        width: min(100%, 760px);
+        width: min(100%, 640px);
         height: clamp(300px, 42vh, 390px);
         min-height: 300px;
         margin: 18px auto 17px;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 30px;
-        background:
-          radial-gradient(ellipse at 50% 100%, var(--surface-shadow), transparent 55%),
-          var(--surface);
-        box-shadow: 0 18px 55px color-mix(in srgb, var(--ink) 7%, transparent);
-        cursor: crosshair;
+        background: #101012;
+        box-shadow: 0 18px 55px color-mix(in srgb, var(--ink) 12%, transparent);
+        cursor: pointer;
         touch-action: manipulation;
-      }
-
-      .scene::after {
-        position: absolute;
-        right: 12%;
-        bottom: 13%;
-        left: 12%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--ground), transparent);
-        content: "";
       }
 
       .cat {
         position: absolute;
         z-index: 1;
-        width: clamp(190px, 42vw, 330px);
-        max-width: 72%;
-        pointer-events: none;
-        transform: translate(-50%, -54%) scaleX(var(--facing, 1));
-        will-change: left, top;
-      }
-
-      .cat-art {
-        display: block;
-        width: 100%;
-        overflow: visible;
-        filter: drop-shadow(0 9px 5px color-mix(in srgb, var(--ink) 10%, transparent));
-      }
-
-      .cat-body {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: breathe 4.1s ease-in-out infinite;
-      }
-
-      .tail {
-        transform-box: view-box;
-        transform-origin: 78px 153px;
-        animation: tail-wag 2.8s ease-in-out infinite;
-      }
-
-      .ear {
-        transform-box: view-box;
-        transform-origin: center bottom;
-        animation: ear-twitch 6.4s ease-in-out infinite;
-      }
-
-      .ear-right {
-        animation-delay: 2.5s;
-      }
-
-      .eye {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: blink 5.7s ease-in-out infinite;
-      }
-
-      .yarn {
-        position: absolute;
-        z-index: 2;
-        width: 48px;
-        height: 48px;
+        top: 50%;
+        left: 50%;
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: center;
         pointer-events: none;
         transform: translate(-50%, -50%);
-        filter: drop-shadow(0 5px 4px color-mix(in srgb, var(--ink) 13%, transparent));
-        animation: yarn-bob 1.9s ease-in-out infinite;
-      }
-
-      .yarn svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
       }
 
       .counter {
@@ -213,70 +154,15 @@
         font-size: 0.82rem;
       }
 
-      .pounce .cat-art {
-        animation: pounce 260ms ease-out;
+      .ear-right {
+        animation-delay: 2.6s;
       }
 
-      @keyframes breathe {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.018, 0.99);
-        }
-      }
-
-      @keyframes tail-wag {
-        0%,
-        100% {
-          transform: rotate(-2deg);
-        }
-        50% {
-          transform: rotate(7deg);
-        }
-      }
-
-      @keyframes ear-twitch {
-        0%,
-        91%,
-        100% {
-          transform: rotate(0);
-        }
-        94% {
-          transform: rotate(-8deg);
-        }
-        97% {
-          transform: rotate(3deg);
-        }
-      }
-
-      @keyframes blink {
-        0%,
-        46%,
-        50%,
-        100% {
-          transform: scaleY(1);
-        }
-        48% {
-          transform: scaleY(0.35);
-        }
-      }
-
-      @keyframes yarn-bob {
-        0%,
-        100% {
-          margin-top: 0;
-        }
-        50% {
-          margin-top: -5px;
-        }
-      }
-
-      @keyframes pounce {
-        45% {
-          transform: translateY(-9px) scale(1.035);
-        }
+      .counter svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--accent);
       }
 
       @media (max-width: 520px) {
@@ -291,9 +177,6 @@
           border-radius: 24px;
         }
 
-        .cat {
-          width: clamp(190px, 60vw, 270px);
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -311,302 +194,74 @@
     <main>
       <p class="eyebrow">A little pause to make things better</p>
       <h1>Site under maintenance</h1>
-      <p class="intro">
-        I'm making things better and will be back soon. Meanwhile, play with the
-        cat.
-      </p>
 
-      <div class="scene" id="scene" aria-label="Play with the cat">
-        <div class="cat" id="cat" aria-hidden="true">
-          <svg
-            class="cat-art"
-            viewBox="0 0 360 230"
-            role="img"
-            aria-label="A happy charcoal-gray cat with a cream belly"
-          >
-            <defs>
-              <linearGradient id="fur" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#55545d" />
-                <stop offset="1" stop-color="#414149" />
-              </linearGradient>
-              <linearGradient id="cream" x1="0" x2="0.8" y1="0" y2="1">
-                <stop offset="0" stop-color="#fff3e4" />
-                <stop offset="1" stop-color="#ead8c5" />
-              </linearGradient>
-            </defs>
-            <g class="tail">
-              <path
-                d="M92 150C60 175 36 198 19 180C4 164 24 145 43 152C56 156 56 169 47 175"
-                fill="none"
-                stroke="#45444d"
-                stroke-linecap="round"
-                stroke-width="19"
-              />
-              <path
-                d="M21 179C29 185 40 180 47 175"
-                fill="none"
-                stroke="url(#cream)"
-                stroke-linecap="round"
-                stroke-width="11"
-              />
-            </g>
-            <g class="cat-body">
-              <path
-                d="M77 151C75 116 96 87 132 80C164 67 204 82 226 109C242 129 250 155 246 178L84 181C78 172 76 162 77 151Z"
-                fill="url(#fur)"
-              />
-              <path
-                d="M133 107C145 94 169 92 187 101C205 110 213 135 207 159C203 175 190 183 171 182C151 181 139 172 135 156C130 139 125 119 133 107Z"
-                fill="url(#cream)"
-              />
-              <path
-                d="M90 164C91 148 105 145 116 153L120 184H91C87 178 87 171 90 164Z"
-                fill="#4a4951"
-              />
-              <path
-                d="M91 179C98 174 111 175 120 181L119 190C111 197 98 197 89 190Z"
-                fill="url(#cream)"
-              />
-              <path
-                d="M207 157C217 148 231 151 237 162L236 184H205Z"
-                fill="#46454e"
-              />
-              <path
-                d="M204 181C213 176 227 177 237 183L237 191C228 198 214 197 204 191Z"
-                fill="url(#cream)"
-              />
-              <path
-                d="M99 118C109 108 119 106 130 106M209 117C217 119 224 124 230 132"
-                fill="none"
-                stroke="#77747c"
-                stroke-linecap="round"
-                stroke-width="3"
-                opacity=".48"
-              />
-            </g>
-            <g class="ear ear-left">
-              <path d="M205 66L211 21L247 51Z" fill="#45444d" />
-              <path d="M214 48L216 32L232 48Z" fill="#d99192" />
-            </g>
-            <g class="ear ear-right">
-              <path d="M270 48L300 22L307 70Z" fill="#45444d" />
-              <path d="M282 48L298 34L300 56Z" fill="#d99192" />
-            </g>
-            <path
-              d="M207 57C218 43 238 39 258 42C282 44 300 60 304 83C308 107 294 128 270 133C245 138 218 125 207 105C197 87 197 71 207 57Z"
-              fill="url(#fur)"
-            />
-            <path
-              d="M218 105C229 113 244 117 259 117C276 117 290 111 298 100C295 119 280 131 260 132C241 132 224 122 218 105Z"
-              fill="url(#cream)"
-            />
-            <path
-              d="M205 95C213 91 219 90 225 91M284 91C291 89 298 91 303 95"
-              fill="none"
-              stroke="#fff4e8"
-              stroke-linecap="round"
-              stroke-width="2.2"
-              opacity=".8"
-            />
-            <g class="eye" fill="none" stroke="#26262c" stroke-linecap="round" stroke-width="3">
-              <path d="M226 81Q233 88 240 81" />
-              <path d="M269 81Q276 88 283 81" />
-            </g>
-            <path d="M249 94Q255 90 261 94L255 100Z" fill="#d98b91" />
-            <path
-              d="M255 99V104M255 104Q249 111 244 105M255 104Q261 111 266 105"
-              fill="none"
-              stroke="#29282f"
-              stroke-linecap="round"
-              stroke-width="2"
-            />
-            <path
-              d="M252 106Q255 105 258 106Q260 114 255 115Q250 114 252 106Z"
-              fill="#e98691"
-            />
-            <g fill="none" stroke="#e9ddd2" stroke-linecap="round" stroke-width="1.7">
-              <path d="M222 99L190 94M222 105L190 108M287 99L316 94M287 105L318 109" />
-            </g>
-            <path
-              d="M104 190Q104 198 116 198Q126 198 128 190M178 187Q179 198 192 198Q203 198 205 188"
-              fill="none"
-              stroke="#dac6b3"
-              stroke-linecap="round"
-              stroke-width="3"
-            />
-          </svg>
-        </div>
-        <div class="yarn" id="yarn" aria-hidden="true">
-          <svg viewBox="0 0 52 52">
-            <circle cx="26" cy="27" r="20" fill="#d9707d" />
-            <path
-              d="M11 18C18 23 32 32 42 37M12 35C20 29 28 20 34 8M18 45C19 34 31 18 42 15M7 27C18 28 31 24 45 21"
-              fill="none"
-              stroke="#f8c3c0"
-              stroke-linecap="round"
-              stroke-width="2.4"
-            />
-            <path
-              d="M38 40C46 45 48 48 44 50C41 51 39 48 42 46"
-              fill="none"
-              stroke="#d9707d"
-              stroke-linecap="round"
-              stroke-width="3"
-            />
-            <circle cx="19" cy="13" r="3" fill="#fff0e8" opacity=".8" />
-          </svg>
-        </div>
+      <div
+        class="scene"
+        id="scene"
+        role="button"
+        tabindex="0"
+        aria-label="A cat working at a laptop. Click or tap anywhere to encourage it."
+      >
+        <picture>
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcset="assets/animations/tuxedo-cat-laptop-still.jpg"
+            type="image/jpeg"
+          />
+          <img
+            class="cat"
+            id="cat"
+            src="assets/animations/Kitten%E2%80%99s%20Pink%20Laptop%20Typing%20Animation.gif"
+            alt="A tuxedo cat happily working at a pink laptop"
+            width="439"
+            height="390"
+          />
+        </picture>
       </div>
 
       <p class="counter" aria-live="polite">
-        <span aria-hidden="true">🧶</span>
-        <span>Yarn balls caught: <strong id="score">0</strong></span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14v9H3zM6 8.5h1m2 0h1m2 0h1m2 0h.5M6 11.5h1m2 0h1m2 0h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Typing bursts: <strong id="score">0</strong></span>
       </p>
-      <footer class="hint">Click or tap anywhere to throw the yarn</footer>
+      <footer class="hint">Click or tap anywhere to give the cat a boost</footer>
     </main>
 
     <script>
       (() => {
         const scene = document.getElementById("scene");
         const cat = document.getElementById("cat");
-        const yarn = document.getElementById("yarn");
         const scoreLabel = document.getElementById("score");
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         );
         let score = 0;
-        let position = { x: 0, y: 0 };
-        let target = null;
-        let frame = 0;
-        let previousTime = 0;
+        let encouragement = null;
 
-        function bounds() {
-          const rect = scene.getBoundingClientRect();
-          const catWidth = cat.getBoundingClientRect().width;
-          const catHeight = catWidth * (230 / 360);
-          return {
-            width: rect.width,
-            height: rect.height,
-            catX: Math.min(catWidth * 0.43, rect.width * 0.36),
-            catY: Math.min(catHeight * 0.48, rect.height * 0.38),
-          };
-        }
-
-        function placeCat() {
-          cat.style.left = `${position.x}px`;
-          cat.style.top = `${position.y}px`;
-        }
-
-        function placeYarn(x, y) {
-          yarn.style.left = `${x}px`;
-          yarn.style.top = `${y}px`;
-        }
-
-        function clamp(value, min, max) {
-          return Math.max(min, Math.min(max, value));
-        }
-
-        function randomSpawn(area) {
-          const margin = 30;
-          let point = { x: area.width / 2, y: area.height / 2 };
-          for (let attempt = 0; attempt < 12; attempt += 1) {
-            point = {
-              x: margin + Math.random() * Math.max(0, area.width - margin * 2),
-              y: margin + Math.random() * Math.max(0, area.height - margin * 2),
-            };
-            if (Math.hypot(point.x - position.x, point.y - position.y) > 125) {
-              break;
-            }
-          }
-          placeYarn(point.x, point.y);
-        }
-
-        function catchYarn(area) {
-          target = null;
-          frame = 0;
-          previousTime = 0;
+        function boostTyping() {
           score += 1;
           scoreLabel.textContent = String(score);
-          cat.classList.add("pounce");
-          window.setTimeout(() => cat.classList.remove("pounce"), 280);
-          randomSpawn(area);
-        }
+          if (reducedMotion.matches) return;
 
-        function chase(time) {
-          if (!target) {
-            frame = 0;
-            previousTime = 0;
-            return;
-          }
-
-          const area = bounds();
-          const elapsed = previousTime
-            ? Math.min((time - previousTime) / 1000, 0.05)
-            : 0;
-          previousTime = time;
-          const dx = target.x - position.x;
-          const dy = target.y - position.y;
-          const distance = Math.hypot(dx, dy);
-          const catchDistance = Math.max(42, cat.getBoundingClientRect().width * 0.4);
-
-          if (distance <= catchDistance) {
-            catchYarn(area);
-            return;
-          }
-
-          cat.style.setProperty("--facing", dx < -1 ? "-1" : "1");
-          const step = Math.min(distance, 390 * elapsed);
-          position.x = clamp(
-            position.x + (dx / distance) * step,
-            area.catX,
-            area.width - area.catX,
+          encouragement?.cancel();
+          encouragement = cat.animate(
+            [
+              { transform: "translate(-50%, -50%) scale(1)" },
+              { transform: "translate(-50%, -50%) scale(1.035)" },
+              { transform: "translate(-50%, -50%) scale(1)" },
+            ],
+            { duration: 420, easing: "ease-out" },
           );
-          position.y = clamp(
-            position.y + (dy / distance) * step,
-            area.catY,
-            area.height - area.catY,
-          );
-          placeCat();
-          frame = window.requestAnimationFrame(chase);
         }
 
-        function throwYarn(event) {
-          const area = bounds();
-          const rect = scene.getBoundingClientRect();
-          const margin = 28;
-          const x = clamp(event.clientX - rect.left, margin, area.width - margin);
-          const y = clamp(event.clientY - rect.top, margin, area.height - margin);
-          target = { x, y };
-          placeYarn(x, y);
-
-          if (reducedMotion.matches) {
-            window.cancelAnimationFrame(frame);
-            const direction = x < position.x ? "-1" : "1";
-            position.x = clamp(x, area.catX, area.width - area.catX);
-            position.y = clamp(y, area.catY, area.height - area.catY);
-            cat.style.setProperty("--facing", direction);
-            placeCat();
-            catchYarn(area);
-            return;
+        document.addEventListener("click", boostTyping);
+        scene.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            scene.click();
           }
-
-          if (!frame) {
-            frame = window.requestAnimationFrame(chase);
-          }
-        }
-
-        function start() {
-          const area = bounds();
-          position = { x: area.width * 0.44, y: area.height * 0.56 };
-          position.x = clamp(position.x, area.catX, area.width - area.catX);
-          position.y = clamp(position.y, area.catY, area.height - area.catY);
-          placeCat();
-          randomSpawn(area);
-        }
-
-        document.addEventListener("click", throwYarn);
-        window.addEventListener("resize", start);
-        start();
+        });
       })();
     </script>
   </body>
