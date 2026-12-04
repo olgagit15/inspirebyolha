@@ -332,6 +332,7 @@
       seg: SEG.genesis,
       cover: "phone",
       team: true,
+      teamLabel: "teamWork",
       title: {
         en: "Strava.Match: expanding Strava into behavioral partner matching",
         uk: "Strava.Match: розширення Strava в пошук партнерів за поведінкою",
@@ -425,10 +426,9 @@
       ],
     },
     {
-      g: { en: "Analytics & Metrics", uk: "Аналітика та метрики" },
+      g: { en: "Product Analytics & Metrics", uk: "Продуктова аналітика та метрики" },
       wide: true,
       items: [
-        { en: "Product analytics", uk: "Продуктова аналітика", c: [] },
         {
           en: "Funnel & cohort analysis",
           uk: "Аналіз воронки та когорт",
