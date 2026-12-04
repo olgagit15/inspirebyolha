@@ -7,48 +7,25 @@
       name="description"
       content="This site is under maintenance. Please come back soon."
     />
-    <meta
-      name="theme-color"
-      content="#f1f1f0"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0a0a0a"
-      media="(prefers-color-scheme: dark)"
-    />
-    <title>Site under maintenance</title>
+    <meta name="theme-color" content="#000000" />
+    <title>Site Update</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🐱%3C/text%3E%3C/svg%3E"
+      type="image/png"
+      href="assets/icons/glossy-pink-paw.png"
     />
     <style>
       :root {
-        color-scheme: light;
-        --page: #f1f1f0;
-        --surface: #fff;
-        --surface-shadow: #e5e3e1;
-        --ink: #242424;
-        --muted: #636363;
-        --accent: #d78da3;
-        --accent-soft: #f4e3e8;
-        --ground: #e2e2df;
-        --line: #e2e2df;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --page: #0a0a0a;
-          --surface: #141414;
-          --surface-shadow: #1b1b1b;
-          --ink: #f2f2f2;
-          --muted: #a3a3a3;
-          --accent: #f08aa5;
-          --accent-soft: #36232a;
-          --ground: #2a2a2a;
-          --line: #2a2a2a;
-        }
+        color-scheme: dark;
+        --page: #000;
+        --surface: #141414;
+        --surface-shadow: #1b1b1b;
+        --ink: #f2f2f2;
+        --muted: #b0b0b0;
+        --accent: #f08aa5;
+        --accent-soft: #36232a;
+        --ground: #2a2a2a;
+        --line: #2a2a2a;
       }
 
       * {
@@ -59,7 +36,7 @@
         min-width: 320px;
         min-height: 100%;
         background: var(--page);
-        color-scheme: light dark;
+        color-scheme: dark;
       }
 
       body {
@@ -69,9 +46,7 @@
         padding: 48px 24px 24px;
         display: grid;
         place-items: center;
-        background:
-          radial-gradient(ellipse at 50% 35%, var(--surface) 0, transparent 62%),
-          var(--page);
+        background: var(--page);
         color: var(--ink);
         font-family:
           ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
