@@ -1,209 +1,613 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-3KGC2RVNBZ"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-3KGC2RVNBZ");
-    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Olga Tereshchenko — Product Manager</title>
     <meta
       name="description"
-      content="Olga Tereshchenko — Product Manager · Business & Product Analyst (AI). Cases in market research, review analysis, subscription analytics and product strategy."
+      content="This site is under maintenance. Please come back soon."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#f6f1eb" />
+    <title>Site under maintenance</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
-      rel="stylesheet"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🐱%3C/text%3E%3C/svg%3E"
     />
-    <script>
-      (function () {
-        var d = document.documentElement;
-        var theme = "dark";
-        try {
-          var savedTheme = localStorage.getItem("theme");
-          if (savedTheme === "light" || savedTheme === "dark")
-            theme = savedTheme;
-        } catch (e) {}
-        d.dataset.theme = theme;
-        d.classList.add("js");
-      })();
-    </script>
-    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f6f1eb;
+        --surface: #fffdfa;
+        --surface-shadow: #e9e0d6;
+        --ink: #34343a;
+        --muted: #77747a;
+        --accent: #d9777f;
+        --accent-soft: #f4d8d7;
+        --ground: #e8dfd7;
+        --line: #e8dfd7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --page: #202126;
+          --surface: #292a31;
+          --surface-shadow: #17181d;
+          --ink: #f3eee9;
+          --muted: #b7b0b0;
+          --accent: #f19aa0;
+          --accent-soft: #533a42;
+          --ground: #414047;
+          --line: #414047;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        min-height: 100%;
+        background: var(--page);
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 48px 24px 24px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at 50% 35%, var(--surface) 0, transparent 62%),
+          var(--page);
+        color: var(--ink);
+        font-family:
+          ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+        text-align: center;
+      }
+
+      main {
+        width: min(100%, 840px);
+        margin: auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 13px;
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.15rem, 6vw, 3.8rem);
+        font-weight: 720;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+      }
+
+      .intro {
+        max-width: 550px;
+        margin: 17px auto 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.4vw, 1.13rem);
+        line-height: 1.7;
+      }
+
+      .scene {
+        position: relative;
+        width: min(100%, 760px);
+        height: clamp(300px, 42vh, 390px);
+        min-height: 300px;
+        margin: 18px auto 17px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background:
+          radial-gradient(ellipse at 50% 100%, var(--surface-shadow), transparent 55%),
+          var(--surface);
+        box-shadow: 0 18px 55px color-mix(in srgb, var(--ink) 7%, transparent);
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+
+      .scene::after {
+        position: absolute;
+        right: 12%;
+        bottom: 13%;
+        left: 12%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--ground), transparent);
+        content: "";
+      }
+
+      .cat {
+        position: absolute;
+        z-index: 1;
+        width: clamp(190px, 42vw, 330px);
+        max-width: 72%;
+        pointer-events: none;
+        transform: translate(-50%, -54%) scaleX(var(--facing, 1));
+        will-change: left, top;
+      }
+
+      .cat-art {
+        display: block;
+        width: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 9px 5px color-mix(in srgb, var(--ink) 10%, transparent));
+      }
+
+      .cat-body {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: breathe 4.1s ease-in-out infinite;
+      }
+
+      .tail {
+        transform-box: view-box;
+        transform-origin: 78px 153px;
+        animation: tail-wag 2.8s ease-in-out infinite;
+      }
+
+      .ear {
+        transform-box: view-box;
+        transform-origin: center bottom;
+        animation: ear-twitch 6.4s ease-in-out infinite;
+      }
+
+      .ear-right {
+        animation-delay: 2.5s;
+      }
+
+      .eye {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 5.7s ease-in-out infinite;
+      }
+
+      .yarn {
+        position: absolute;
+        z-index: 2;
+        width: 48px;
+        height: 48px;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 5px 4px color-mix(in srgb, var(--ink) 13%, transparent));
+        animation: yarn-bob 1.9s ease-in-out infinite;
+      }
+
+      .yarn svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .counter {
+        display: inline-flex;
+        min-height: 39px;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 8px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .counter strong {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .pounce .cat-art {
+        animation: pounce 260ms ease-out;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.018, 0.99);
+        }
+      }
+
+      @keyframes tail-wag {
+        0%,
+        100% {
+          transform: rotate(-2deg);
+        }
+        50% {
+          transform: rotate(7deg);
+        }
+      }
+
+      @keyframes ear-twitch {
+        0%,
+        91%,
+        100% {
+          transform: rotate(0);
+        }
+        94% {
+          transform: rotate(-8deg);
+        }
+        97% {
+          transform: rotate(3deg);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        46%,
+        50%,
+        100% {
+          transform: scaleY(1);
+        }
+        48% {
+          transform: scaleY(0.35);
+        }
+      }
+
+      @keyframes yarn-bob {
+        0%,
+        100% {
+          margin-top: 0;
+        }
+        50% {
+          margin-top: -5px;
+        }
+      }
+
+      @keyframes pounce {
+        45% {
+          transform: translateY(-9px) scale(1.035);
+        }
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 34px 16px 22px;
+        }
+
+        .scene {
+          height: clamp(290px, 39vh, 350px);
+          min-height: 290px;
+          margin-top: 22px;
+          border-radius: 24px;
+        }
+
+        .cat {
+          width: clamp(190px, 60vw, 270px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <a class="skip" href="#app" data-i18n="skip">Skip to content</a>
+    <main>
+      <p class="eyebrow">A little pause to make things better</p>
+      <h1>Site under maintenance</h1>
+      <p class="intro">
+        I'm making things better and will be back soon. Meanwhile, play with the
+        cat.
+      </p>
 
-    <header class="header" id="header">
-      <div class="wrap">
-        <a class="logo" href="#/" aria-label="Olga Tereshchenko — home"
-          ><span data-i18n="name">Olga Tereshchenko</span></a
-        >
-        <nav class="nav" id="nav" aria-label="Main"></nav>
-        <div class="tools">
-          <div class="seg" role="group" aria-label="Language">
-            <button type="button" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-lang="uk" aria-pressed="false">
-              UA
-            </button>
-          </div>
-          <button
-            type="button"
-            class="icon-btn"
-            id="themeBtn"
-            aria-label="Toggle theme"
-          >
-            <svg
-              class="theme-moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-            </svg>
-            <svg
-              class="theme-sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-              />
-            </svg>
-          </button>
-          <a
-            class="icon-btn in-btn"
-            href="https://www.linkedin.com/in/olhatereshchenko/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
-              /></svg
-          ></a>
-          <!-- Open CV button temporarily hidden while CV is being updated. Saved in drafts/open-cv-button.html -->
-          <button
-            type="button"
-            class="icon-btn menu-btn"
-            id="menuBtn"
-            aria-expanded="false"
-            aria-controls="mobileNav"
-            aria-label="Menu"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 8h16M4 16h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile"></nav>
-    </header>
-
-    <main id="app" tabindex="-1"></main>
-
-    <footer id="contact-footer">
-      <div class="wrap contact" id="contact">
-        <h2 class="rv" data-i18n="git">Get in touch</h2>
-        <p class="lead rv" data-i18n="gitLead">
-          Open to Product Manager and Business Analyst roles
-        </p>
-        <div class="contact-links rv">
-          <a
-            class="contact-link"
-            href="https://t.me/millway_o"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span>Contact me</span></a
-          >
-        </div>
-        <div class="footer-bar">
-          <span
-            >© <span id="year">2026</span>
-            <span data-i18n="name">Olga Tereshchenko</span> ·
-            <span data-i18n="loc">Bar, Montenegro</span></span
-          >
-          <a
-            class="icon-btn footer-in"
-            href="https://www.linkedin.com/in/olhatereshchenko/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"
-              /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
-
-    <dialog class="lb" id="lb" aria-label="Image viewer">
-      <button type="button" class="x" id="lbClose" aria-label="Close">×</button>
-      <img id="lbImg" alt="" />
-      <p id="lbCap"></p>
-    </dialog>
-    <dialog class="cvv" id="cvv" aria-labelledby="cvvTitle">
-      <div class="cvv-bar">
-        <p class="cvv-title" id="cvvTitle"></p>
-        <a
-          class="btn btn-primary btn-sm"
-          id="cvvDl"
-          href="assets/documents/Olga_Tereshchenko_CV.pdf"
-          download="Olga_Tereshchenko_CV.pdf"
-          ><span id="cvvDlT"></span>
-          <span class="arr" aria-hidden="true">↓</span></a
-        >
-        <button type="button" class="icon-btn" id="cvvClose">
+      <div class="scene" id="scene" aria-label="Play with the cat">
+        <div class="cat" id="cat" aria-hidden="true">
           <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
+            class="cat-art"
+            viewBox="0 0 360 230"
+            role="img"
+            aria-label="A happy charcoal-gray cat with a cream belly"
           >
-            <path d="M6 6l12 12M18 6L6 18" />
+            <defs>
+              <linearGradient id="fur" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#55545d" />
+                <stop offset="1" stop-color="#414149" />
+              </linearGradient>
+              <linearGradient id="cream" x1="0" x2="0.8" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff3e4" />
+                <stop offset="1" stop-color="#ead8c5" />
+              </linearGradient>
+            </defs>
+            <g class="tail">
+              <path
+                d="M92 150C60 175 36 198 19 180C4 164 24 145 43 152C56 156 56 169 47 175"
+                fill="none"
+                stroke="#45444d"
+                stroke-linecap="round"
+                stroke-width="19"
+              />
+              <path
+                d="M21 179C29 185 40 180 47 175"
+                fill="none"
+                stroke="url(#cream)"
+                stroke-linecap="round"
+                stroke-width="11"
+              />
+            </g>
+            <g class="cat-body">
+              <path
+                d="M77 151C75 116 96 87 132 80C164 67 204 82 226 109C242 129 250 155 246 178L84 181C78 172 76 162 77 151Z"
+                fill="url(#fur)"
+              />
+              <path
+                d="M133 107C145 94 169 92 187 101C205 110 213 135 207 159C203 175 190 183 171 182C151 181 139 172 135 156C130 139 125 119 133 107Z"
+                fill="url(#cream)"
+              />
+              <path
+                d="M90 164C91 148 105 145 116 153L120 184H91C87 178 87 171 90 164Z"
+                fill="#4a4951"
+              />
+              <path
+                d="M91 179C98 174 111 175 120 181L119 190C111 197 98 197 89 190Z"
+                fill="url(#cream)"
+              />
+              <path
+                d="M207 157C217 148 231 151 237 162L236 184H205Z"
+                fill="#46454e"
+              />
+              <path
+                d="M204 181C213 176 227 177 237 183L237 191C228 198 214 197 204 191Z"
+                fill="url(#cream)"
+              />
+              <path
+                d="M99 118C109 108 119 106 130 106M209 117C217 119 224 124 230 132"
+                fill="none"
+                stroke="#77747c"
+                stroke-linecap="round"
+                stroke-width="3"
+                opacity=".48"
+              />
+            </g>
+            <g class="ear ear-left">
+              <path d="M205 66L211 21L247 51Z" fill="#45444d" />
+              <path d="M214 48L216 32L232 48Z" fill="#d99192" />
+            </g>
+            <g class="ear ear-right">
+              <path d="M270 48L300 22L307 70Z" fill="#45444d" />
+              <path d="M282 48L298 34L300 56Z" fill="#d99192" />
+            </g>
+            <path
+              d="M207 57C218 43 238 39 258 42C282 44 300 60 304 83C308 107 294 128 270 133C245 138 218 125 207 105C197 87 197 71 207 57Z"
+              fill="url(#fur)"
+            />
+            <path
+              d="M218 105C229 113 244 117 259 117C276 117 290 111 298 100C295 119 280 131 260 132C241 132 224 122 218 105Z"
+              fill="url(#cream)"
+            />
+            <path
+              d="M205 95C213 91 219 90 225 91M284 91C291 89 298 91 303 95"
+              fill="none"
+              stroke="#fff4e8"
+              stroke-linecap="round"
+              stroke-width="2.2"
+              opacity=".8"
+            />
+            <g class="eye" fill="none" stroke="#26262c" stroke-linecap="round" stroke-width="3">
+              <path d="M226 81Q233 88 240 81" />
+              <path d="M269 81Q276 88 283 81" />
+            </g>
+            <path d="M249 94Q255 90 261 94L255 100Z" fill="#d98b91" />
+            <path
+              d="M255 99V104M255 104Q249 111 244 105M255 104Q261 111 266 105"
+              fill="none"
+              stroke="#29282f"
+              stroke-linecap="round"
+              stroke-width="2"
+            />
+            <path
+              d="M252 106Q255 105 258 106Q260 114 255 115Q250 114 252 106Z"
+              fill="#e98691"
+            />
+            <g fill="none" stroke="#e9ddd2" stroke-linecap="round" stroke-width="1.7">
+              <path d="M222 99L190 94M222 105L190 108M287 99L316 94M287 105L318 109" />
+            </g>
+            <path
+              d="M104 190Q104 198 116 198Q126 198 128 190M178 187Q179 198 192 198Q203 198 205 188"
+              fill="none"
+              stroke="#dac6b3"
+              stroke-linecap="round"
+              stroke-width="3"
+            />
           </svg>
-        </button>
+        </div>
+        <div class="yarn" id="yarn" aria-hidden="true">
+          <svg viewBox="0 0 52 52">
+            <circle cx="26" cy="27" r="20" fill="#d9707d" />
+            <path
+              d="M11 18C18 23 32 32 42 37M12 35C20 29 28 20 34 8M18 45C19 34 31 18 42 15M7 27C18 28 31 24 45 21"
+              fill="none"
+              stroke="#f8c3c0"
+              stroke-linecap="round"
+              stroke-width="2.4"
+            />
+            <path
+              d="M38 40C46 45 48 48 44 50C41 51 39 48 42 46"
+              fill="none"
+              stroke="#d9707d"
+              stroke-linecap="round"
+              stroke-width="3"
+            />
+            <circle cx="19" cy="13" r="3" fill="#fff0e8" opacity=".8" />
+          </svg>
+        </div>
       </div>
-      <iframe
-        class="cvv-frame"
-        id="cvvFrame"
-        title="CV"
-        loading="lazy"
-      ></iframe>
-    </dialog>
 
-    <script src="js/data.js"></script>
-    <script src="js/blocks/case-card.js"></script>
-    <script src="js/blocks/case-section.js"></script>
-    <script src="js/app.js"></script>
+      <p class="counter" aria-live="polite">
+        <span aria-hidden="true">🧶</span>
+        <span>Yarn balls caught: <strong id="score">0</strong></span>
+      </p>
+      <footer class="hint">Click or tap anywhere to throw the yarn</footer>
+    </main>
+
+    <script>
+      (() => {
+        const scene = document.getElementById("scene");
+        const cat = document.getElementById("cat");
+        const yarn = document.getElementById("yarn");
+        const scoreLabel = document.getElementById("score");
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        let score = 0;
+        let position = { x: 0, y: 0 };
+        let target = null;
+        let frame = 0;
+        let previousTime = 0;
+
+        function bounds() {
+          const rect = scene.getBoundingClientRect();
+          const catWidth = cat.getBoundingClientRect().width;
+          const catHeight = catWidth * (230 / 360);
+          return {
+            width: rect.width,
+            height: rect.height,
+            catX: Math.min(catWidth * 0.43, rect.width * 0.36),
+            catY: Math.min(catHeight * 0.48, rect.height * 0.38),
+          };
+        }
+
+        function placeCat() {
+          cat.style.left = `${position.x}px`;
+          cat.style.top = `${position.y}px`;
+        }
+
+        function placeYarn(x, y) {
+          yarn.style.left = `${x}px`;
+          yarn.style.top = `${y}px`;
+        }
+
+        function clamp(value, min, max) {
+          return Math.max(min, Math.min(max, value));
+        }
+
+        function randomSpawn(area) {
+          const margin = 30;
+          let point = { x: area.width / 2, y: area.height / 2 };
+          for (let attempt = 0; attempt < 12; attempt += 1) {
+            point = {
+              x: margin + Math.random() * Math.max(0, area.width - margin * 2),
+              y: margin + Math.random() * Math.max(0, area.height - margin * 2),
+            };
+            if (Math.hypot(point.x - position.x, point.y - position.y) > 125) {
+              break;
+            }
+          }
+          placeYarn(point.x, point.y);
+        }
+
+        function catchYarn(area) {
+          target = null;
+          frame = 0;
+          previousTime = 0;
+          score += 1;
+          scoreLabel.textContent = String(score);
+          cat.classList.add("pounce");
+          window.setTimeout(() => cat.classList.remove("pounce"), 280);
+          randomSpawn(area);
+        }
+
+        function chase(time) {
+          if (!target) {
+            frame = 0;
+            previousTime = 0;
+            return;
+          }
+
+          const area = bounds();
+          const elapsed = previousTime
+            ? Math.min((time - previousTime) / 1000, 0.05)
+            : 0;
+          previousTime = time;
+          const dx = target.x - position.x;
+          const dy = target.y - position.y;
+          const distance = Math.hypot(dx, dy);
+          const catchDistance = Math.max(42, cat.getBoundingClientRect().width * 0.4);
+
+          if (distance <= catchDistance) {
+            catchYarn(area);
+            return;
+          }
+
+          cat.style.setProperty("--facing", dx < -1 ? "-1" : "1");
+          const step = Math.min(distance, 390 * elapsed);
+          position.x = clamp(
+            position.x + (dx / distance) * step,
+            area.catX,
+            area.width - area.catX,
+          );
+          position.y = clamp(
+            position.y + (dy / distance) * step,
+            area.catY,
+            area.height - area.catY,
+          );
+          placeCat();
+          frame = window.requestAnimationFrame(chase);
+        }
+
+        function throwYarn(event) {
+          const area = bounds();
+          const rect = scene.getBoundingClientRect();
+          const margin = 28;
+          const x = clamp(event.clientX - rect.left, margin, area.width - margin);
+          const y = clamp(event.clientY - rect.top, margin, area.height - margin);
+          target = { x, y };
+          placeYarn(x, y);
+
+          if (reducedMotion.matches) {
+            window.cancelAnimationFrame(frame);
+            const direction = x < position.x ? "-1" : "1";
+            position.x = clamp(x, area.catX, area.width - area.catX);
+            position.y = clamp(y, area.catY, area.height - area.catY);
+            cat.style.setProperty("--facing", direction);
+            placeCat();
+            catchYarn(area);
+            return;
+          }
+
+          if (!frame) {
+            frame = window.requestAnimationFrame(chase);
+          }
+        }
+
+        function start() {
+          const area = bounds();
+          position = { x: area.width * 0.44, y: area.height * 0.56 };
+          position.x = clamp(position.x, area.catX, area.width - area.catX);
+          position.y = clamp(position.y, area.catY, area.height - area.catY);
+          placeCat();
+          randomSpawn(area);
+        }
+
+        document.addEventListener("click", throwYarn);
+        window.addEventListener("resize", start);
+        start();
+      })();
+    </script>
   </body>
 </html>
