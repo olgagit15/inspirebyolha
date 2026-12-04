@@ -474,11 +474,8 @@ function pawCounter(bump) {
   if (bump && !reduce) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 }
 function pawMarkCards() {
-  $$('.case-card').forEach(function (card) {
-    var has = paws.indexOf(card.dataset.id) > -1, st = $('.paw-stamp', card);
-    if (has && !st) { st = document.createElement('span'); st.className = 'paw-stamp'; st.innerHTML = PAW_SVG; card.appendChild(st); }
-    if (!has && st) st.remove();
-  });
+  // Paw stamps on case cards are disabled; remove any left over
+  $$('.case-card .paw-stamp').forEach(function (st) { st.remove(); });
 }
 function pawToast(html, opts) {
   opts = opts || {};
