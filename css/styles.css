@@ -349,13 +349,6 @@ a.inline:hover {
     transform 0.18s;
   white-space: nowrap;
 }
-.btn .arr {
-  display: inline-block;
-  transition: transform 0.18s;
-}
-.btn:hover .arr {
-  transform: translateX(3px);
-}
 .btn-primary {
   background: var(--text);
   color: var(--bg);
@@ -720,9 +713,6 @@ button.tag[aria-pressed="true"] {
 :root[data-theme="dark"] .case-origin-dark {
   display: block;
 }
-.case-card:hover .btn .arr {
-  transform: translateX(3px);
-}
 @media (max-width: 360px) {
   .case-origin {
     gap: 6px;
@@ -825,15 +815,9 @@ button.tag[aria-pressed="true"] {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(232, 180, 196, 0.45);
 }
-.cases-coming .cases-cta:hover .arr {
-  transform: translateX(4px);
-}
 .cases-coming .cases-cta:focus-visible {
   outline: 3px solid var(--cover);
   outline-offset: 3px;
-}
-.cases-coming .cases-cta .arr {
-  transition: transform 0.2s ease;
 }
 .empty-note {
   color: var(--muted);

@@ -99,7 +99,7 @@ function renderHome() {
           '</div><span class="cases-coming-star star-one">✳</span><span class="cases-coming-star star-two">✳</span>' +
         '</div><div class="case-body"><h3 class="case-title">' + u('workTogetherTitle') + '</h3>' +
           '<p class="case-line">' + u('workTogetherLead') + '</p>' +
-          '<div class="card-foot"><a class="btn btn-primary btn-sm cases-cta" href="https://t.me/millway_o" target="_blank" rel="noopener noreferrer">' + u('workTogetherCta') + ' <span class="arr" aria-hidden="true">↗</span></a></div>' +
+          '<div class="card-foot"><a class="btn btn-primary btn-sm cases-cta" href="https://t.me/millway_o" target="_blank" rel="noopener noreferrer">' + u('workTogetherCta') + '</a></div>' +
         '</div></article></div><p class="empty-note" id="emptyNote" hidden>' + u('empty') + '</p></div></section>' +
 
   '<section class="block" id="skills" data-sec="skills"><div class="wrap"><div class="sec-head rv"><h2 class="sec-title">' + u('skillsTitle') + '</h2></div>' +
@@ -134,13 +134,13 @@ function renderHome() {
         '<div class="rec-foot"><div class="rec-who"><p class="rec-role">' + t(r.role) + '</p><p class="rec-meta">' + t(r.rel) + ' \u00B7 ' + t(r.when) + '</p></div>' +
         '<a class="icon-btn rec-in" href="' + r.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + u('recView') + '" title="' + u('recView') + '">' + LI_SVG + '</a></div></article>';
     }).join('') + '</div>' +
-    '<div class="recs-more rv"><a class="btn btn-primary" href="' + REC_URL + '" target="_blank" rel="noopener noreferrer">' + u('recAll') + ' <span class="arr" aria-hidden="true">\u2197</span></a></div></div></section>';
+    '<div class="recs-more rv"><a class="btn btn-primary" href="' + REC_URL + '" target="_blank" rel="noopener noreferrer">' + u('recAll') + '</a></div></div></section>';
   return html;
 }
 
 function renderAbout() {
   return '<article class="about-page"><div class="wrap">' +
-    '<a class="back" href="#/"><span aria-hidden="true">←</span> ' + u('backHome') + '</a>' +
+    '<a class="back" href="#/"> ' + u('backHome') + '</a>' +
     renderCareer() + '</div></article>';
 }
 
@@ -169,7 +169,7 @@ function renderCase(c) {
   }).join('');
   var skills = t(c.skills).map(function (s) { return '<span class="tag skill">' + s + '</span>'; }).join('');
   var list = c.artifacts.filter(function (a) { return a.url; });
-  var arts = list.map(function (a) { return '<a class="btn btn-primary" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' + t(a.label) + ' <span class="arr" aria-hidden="true">↗</span></a>'; }).join('');
+  var arts = list.map(function (a) { return '<a class="btn btn-primary" href="' + a.url + '" target="_blank" rel="noopener noreferrer">' + t(a.label) + '</a>'; }).join('');
   var docs = list.length ? '<div class="cta-row rv" style="margin-top:0">' + arts + '</div>' : '';
   var kit = '<section class="cs kit rv" id="s-kit"><h2>' + u('skillsLbl') + '</h2>' +
     '<div class="kit-row"><p class="eyebrow">' + u('skillsLbl') + '</p><div class="tags">' + skills + '</div></div></section>';
@@ -177,14 +177,14 @@ function renderCase(c) {
     '<li><a href="#s-kit" data-toc="s-kit">' + u('skillsLbl') + '</a></li>';
 
   return '<article class="case-page"><div class="wrap">' +
-    '<a class="back" href="#/cases"><span aria-hidden="true">←</span> ' + u('allCases') + '</a>' +
+    '<a class="back" href="#/cases">' + u('allCases') + '</a>' +
     '<header class="case-hero rv"><h1 tabindex="-1">' + t(c.title) + '</h1>' +
       (c.team ? '<div class="meta-row"><div class="item"><p class="eyebrow">' + u('format') + '</p><p><span class="badge">' + u(c.teamLabel || 'teamProject') + '</span></p></div></div>' : '') +
       (lead ? '<p class="lead">' + lead + '</p>' : '') +
       '</header>' + visual +
     '<div class="case-layout"><nav class="toc" aria-label="' + u('story') + '"><p class="eyebrow">' + u('story') + '</p><ol>' + toc + '</ol></nav>' +
     '<div class="case-sections">' + body + docs + kit +
-      '<a class="next rv" href="#/case/' + next.id + '"><span class="eyebrow">' + u('nextCase') + '</span><span class="t">' + t(next.short) + ' <span aria-hidden="true">→</span></span></a>' +
+      '<a class="next rv" href="#/case/' + next.id + '"><span class="eyebrow">' + u('nextCase') + '</span><span class="t">' + t(next.short) + '</span></a>' +
     '</div></div></div></article>';
 }
 
